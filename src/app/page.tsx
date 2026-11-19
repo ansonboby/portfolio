@@ -30,7 +30,7 @@ function SectionHead({
         <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
           {kicker}
         </span>
-        <h2 className="ink text-3xl font-black tracking-tight sm:text-4xl">
+        <h2 className="text-3xl font-black tracking-tight sm:text-4xl">
           {title}
         </h2>
       </div>
@@ -61,15 +61,47 @@ function Card({ project, index }: { project: Project; index: number }) {
             alt={`${project.name} screenshot`}
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+            className={
+              project.contain
+                ? "object-contain object-center p-4"
+                : "object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+            }
           />
+        ) : project.plate ? (
+          <div className="plate-dark relative flex h-full flex-col p-4 font-mono text-white">
+            <div className="flex items-center gap-2 border-b border-white/15 pb-2.5">
+              <span className="flex gap-1">
+                <i className="h-1.5 w-1.5 rounded-full bg-accent/80" />
+                <i className="h-1.5 w-1.5 rounded-full bg-white/20" />
+                <i className="h-1.5 w-1.5 rounded-full bg-white/20" />
+              </span>
+              <span className="text-[10px] tracking-[0.18em] text-white/55">
+                ~/{project.plate.path}
+              </span>
+            </div>
+
+            <span className="mt-auto mb-2 block h-[3px] w-7 bg-accent" />
+            <p className="text-[clamp(1.5rem,4.6vw,2.1rem)] font-bold leading-tight tracking-tight">
+              {project.plate.hero}
+            </p>
+
+            <dl className="mt-3 mb-auto flex flex-col gap-1 text-[11px] leading-relaxed">
+              {project.plate.rows.map(([k, v]) => (
+                <div key={k} className="flex gap-3">
+                  <dt className="w-[3.6rem] shrink-0 text-accent/90">{k}</dt>
+                  <dd className="text-white/70">{v}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <p className="border-t border-white/15 pt-2 text-[10px] tracking-[0.12em] text-white/50">
+              {project.plate.note}
+            </p>
+          </div>
         ) : (
-          <div className="halftone flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-dim">
-              {project.plate?.kicker}
-            </span>
-            <span className="ink font-mono text-2xl font-bold tracking-tight sm:text-3xl">
-              {project.plate?.line}
+          <div className="halftone flex h-full items-center justify-center px-6 text-center">
+            <span className="font-mono text-2xl font-bold tracking-tight">
+              {project.name}
             </span>
           </div>
         )}
@@ -162,7 +194,7 @@ export default function Home() {
 
           <h1
             data-fx="hero"
-            className="ink text-[13vw] font-black leading-[0.86] tracking-[-0.03em] sm:text-5xl lg:text-[4.4rem]"
+            className="text-[11vw] font-black leading-[0.86] tracking-[-0.03em] sm:text-5xl lg:text-[4.4rem]"
           >
             I build things
             <br />

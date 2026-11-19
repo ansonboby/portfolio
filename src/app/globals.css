@@ -10,6 +10,11 @@
   --sk-pri-ink: #1d1a4a;
   --sk-acc: #ff5fa8;
 
+  /* Square the library's pill and match the page's button type. */
+  --sk-r: 3px;
+  --sk-bw: 2px;
+  --sk-btn-sh: 4px 5px 0 var(--sk-soft);
+
   --paper: #fffdf8;
 }
 
@@ -42,6 +47,14 @@ sakuga-button:focus-visible {
   border-radius: 6px;
 }
 
+/* Adopt the page's type system inside the control, so the hero CTAs match. */
+sakuga-button::part(button) {
+  padding: 12px 20px;
+  font: 700 14px/20px var(--font-geist-sans), system-ui, sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
 /* Halftone dots, drawn once instead of shipped as an image. */
 .halftone {
   background-image: radial-gradient(var(--sk-soft) 1.5px, transparent 1.6px);
@@ -62,9 +75,11 @@ sakuga-button:focus-visible {
   transform: none;
 }
 
-/* Ink bleed on the big display type. */
-.ink {
-  text-shadow: 2px 3px 0 var(--sk-soft);
+/* Terminal plates for projects with no screenshot. */
+.plate-dark {
+  background-color: #141132;
+  background-image: radial-gradient(rgba(184, 179, 255, 0.13) 1px, transparent 1.4px);
+  background-size: 12px 12px;
 }
 
 /* Vertical label, like a manga margin note. */
@@ -103,9 +118,5 @@ sakuga-button:focus-visible {
     opacity: 1;
     transform: none;
     transition: none;
-  }
-
-  .ink {
-    text-shadow: none;
   }
 }

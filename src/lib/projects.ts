@@ -4,10 +4,12 @@ export type Project = {
   detail: string;
   tags: string[];
   image?: string;
+  /** Portrait capture that should be contained, not cropped to 16:10. */
+  contain?: boolean;
   live?: string;
   repo: string;
-  /** Typographic plate for projects with no screenshot. */
-  plate?: { kicker: string; line: string };
+  /** Terminal plate for projects with no screenshot. */
+  plate?: { path: string; hero: string; rows: [string, string][]; note: string };
 };
 
 export const projects: Project[] = [
@@ -38,7 +40,15 @@ export const projects: Project[] = [
       "System 1 routes, System 2 reasons. \"What's 2+2\" gets 2k tokens and no thinking; an AIME problem gets 16k and full reasoning. 90% of frontier reasoning quality at $0 API spend, fully local, with a receipt for every turn and an eval that proves the router holds accuracy while cutting tokens.",
     tags: ["Python", "llama.cpp", "Routing"],
     repo: "https://github.com/ansonboby/twila",
-    plate: { kicker: "system 1 / system 2", line: "421M → 8.8B" },
+    plate: {
+      path: "twila",
+      hero: "42M → 8.8B",
+      rows: [
+        ["ask", "42M picks the effort"],
+        ["then", "8.8B writes the answer"],
+      ],
+      note: "no api · local only",
+    },
   },
   {
     name: "omarchy-localsend",
@@ -47,7 +57,8 @@ export const projects: Project[] = [
       "A Rust daemon on the official LocalSend protocol core with the GUI closed. Incoming transfers are never auto-accepted — an accept/decline card appears instead. Checksum-pinned binary, TLS certificate pinning, transfers that survive restarts.",
     tags: ["Rust", "QML", "Linux"],
     repo: "https://github.com/ansonboby/omarchy-localsend",
-    plate: { kicker: "accept / decline", line: "no auto-accept" },
+    image: "/work/omarchy-localsend.png",
+    contain: true,
   },
   {
     name: "sadya-scan",
@@ -56,7 +67,16 @@ export const projects: Project[] = [
       "Sense → think → act, with servos on the end. Gemini vision reads the sadya, a local Gemma reasons about what's missing, and dispensers physically correct the leaf. Hardware, models, and a full pipeline in one weekend.",
     tags: ["Python", "Gemini", "Hardware"],
     repo: "https://github.com/ansonboby/sadya-scan",
-    plate: { kicker: "sense → think → act", line: "vision + servos" },
+    plate: {
+      path: "sadya-scan",
+      hero: "sense → act",
+      rows: [
+        ["see", "camera reads the leaf"],
+        ["decide", "rules over model"],
+        ["do", "servos drop the item"],
+      ],
+      note: "hardware in the loop",
+    },
   },
   {
     name: "Vamanan GPT",
