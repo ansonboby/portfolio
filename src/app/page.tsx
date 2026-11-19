@@ -404,7 +404,7 @@ export default function Home() {
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-14">
           <figure className="max-w-[340px] border-2 border-ink bg-white p-2 shadow-[6px_7px_0_var(--sk-soft)]">
             <Image
-              src="/anson-portrait.jpg"
+              src="/anson-portrait-color.jpg"
               alt="Portrait of Anson Boby"
               width={640}
               height={800}
