@@ -404,17 +404,53 @@ export default function Home() {
       <section id="about" className="scroll-mt-8 border-t-2 border-ink py-14">
         <SectionHead kicker="03 — about" title="How I work" />
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-14">
-          <figure className="max-w-[340px] border-2 border-ink bg-white p-2 shadow-[6px_7px_0_var(--sk-soft)]">
-            <Image
-              src="/anson-portrait-color.jpg"
-              alt="Portrait of Anson Boby"
-              width={640}
-              height={800}
-              sizes="(min-width: 1024px) 340px, 80vw"
-              className="block w-full"
-            />
+          <figure className="flex max-w-[340px] flex-col border-2 border-ink bg-white p-2 shadow-[6px_7px_0_var(--sk-soft)]">
+            <div className="plate-dark flex aspect-[4/5] flex-col p-5 font-mono text-white">
+              <div className="flex items-center gap-2 border-b border-white/15 pb-2.5">
+                <span className="flex gap-1">
+                  <i className="h-1.5 w-1.5 rounded-full bg-accent/80" />
+                  <i className="h-1.5 w-1.5 rounded-full bg-white/20" />
+                  <i className="h-1.5 w-1.5 rounded-full bg-white/20" />
+                </span>
+                <span className="text-[10px] tracking-[0.18em] text-white/55">
+                  ~/anson
+                </span>
+              </div>
+
+              <p className="mt-5 text-[2rem] font-black leading-[0.95] tracking-tight">
+                Anson
+                <br />
+                Boby
+              </p>
+              <p className="mt-2.5 text-[11px] leading-relaxed text-white/60">
+                ai systems · on-device ml · linux
+              </p>
+
+              <dl className="mt-7 flex flex-col gap-2.5 text-[11px] leading-relaxed">
+                <div className="flex gap-3">
+                  <dt className="w-[3.2rem] shrink-0 text-accent/90">base</dt>
+                  <dd className="text-white/70">kerala, india</dd>
+                </div>
+                <div className="flex gap-3">
+                  <dt className="w-[3.2rem] shrink-0 text-accent/90">study</dt>
+                  <dd className="text-white/70">b.tech cse</dd>
+                </div>
+                <div className="flex gap-3">
+                  <dt className="w-[3.2rem] shrink-0 text-accent/90">led</dt>
+                  <dd className="text-white/70">six @ nasa space apps</dd>
+                </div>
+                <div className="flex gap-3">
+                  <dt className="w-[3.2rem] shrink-0 text-accent/90">stack</dt>
+                  <dd className="text-white/70">py / ts / rust / qml</dd>
+                </div>
+              </dl>
+
+              <p className="mt-auto border-t border-white/15 pt-2 text-[10px] tracking-[0.12em] text-white/50">
+                six projects, no filler
+              </p>
+            </div>
             <figcaption className="flex items-center justify-between gap-3 pt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-dim">
-              <span>Anson Boby</span>
+              <span>03 — profile</span>
               <span>Kerala, 2026</span>
             </figcaption>
           </figure>
