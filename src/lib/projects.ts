@@ -37,14 +37,14 @@ export const projects: Project[] = [
     name: "twila",
     pitch: "A 421M model decides how hard the 8.8B model should think.",
     detail:
-      "System 1 routes, System 2 reasons. \"What's 2+2\" gets 2k tokens and no thinking; an AIME problem gets 16k and full reasoning. 90% of frontier reasoning quality at $0 API spend, fully local, with a receipt for every turn and an eval that proves the router holds accuracy while cutting tokens.",
+      "System 1 routes, System 2 reasons. \"What's 2+2\" gets 2k tokens and no thinking; an AIME problem gets 16k and full reasoning. Runs on a 15 GB laptop with no GPU, logs a receipt for every turn, and ships an eval that compares routed against one-size-fits-all. The 8.8B reasoner is TwIL-8B, which its model card benchmarks at 88–93% of frontier on several reasoning suites.",
     tags: ["Python", "llama.cpp", "Routing"],
     repo: "https://github.com/ansonboby/twila",
     plate: {
       path: "twila",
-      hero: "42M → 8.8B",
+      hero: "421M → 8.8B",
       rows: [
-        ["ask", "42M picks the effort"],
+        ["ask", "421M picks the effort"],
         ["then", "8.8B writes the answer"],
       ],
       note: "no api · local only",
