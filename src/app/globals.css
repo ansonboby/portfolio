@@ -257,4 +257,8 @@ h1[data-fx] .mline:nth-child(3) > span {
   .marquee {
     animation: none;
   }
+
+  .loop-video {
+    display: none;
+  }
 }

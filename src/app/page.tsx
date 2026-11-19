@@ -154,6 +154,17 @@ function Card({
             </span>
           </div>
         )}
+        {project.video && (
+          <video
+            src={project.video}
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden
+            className="loop-video absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        )}
       </div>
 
       <div

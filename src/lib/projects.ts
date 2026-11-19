@@ -4,6 +4,8 @@ export type Project = {
   detail: string;
   tags: string[];
   image?: string;
+  /** Short muted loop shown over the screenshot. */
+  video?: string;
   /** Portrait capture that should be contained, not cropped to 16:10. */
   contain?: boolean;
   live?: string;
@@ -22,6 +24,7 @@ export const projects: Project[] = [
       "NASA's microgravity combustion data turned into a live fire-safety cockpit: pick a crew atmosphere, pick a material, watch the flame regime change. Every record is dual-model verified — 80% pass, the rest are flagged in red rather than hidden. Built in 48 hours at NASA Space Apps 2026 with a team of six; I led it.",
     tags: ["NASA PSI", "Python pipeline", "Canvas", "Vanilla JS"],
     image: "/work/pyro-0g.png",
+    video: "/work/pyro-0g-loop.mp4",
     live: "https://pyro-0g.vercel.app",
     repo: "https://github.com/ansonboby/flame-in-freefall",
     feature: true,
