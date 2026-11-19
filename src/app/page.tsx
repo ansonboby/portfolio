@@ -406,8 +406,8 @@ export default function Home() {
             <Image
               src="/anson-portrait.jpg"
               alt="Portrait of Anson Boby"
-              width={680}
-              height={850}
+              width={640}
+              height={800}
               sizes="(min-width: 1024px) 340px, 80vw"
               className="block w-full"
             />
