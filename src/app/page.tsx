@@ -1,5 +1,6 @@
 import Image from "next/image";
 import CopyEmail from "@/components/CopyEmail";
+import CommandPalette from "@/components/CommandPalette";
 import InkCursor from "@/components/InkCursor";
 import Marquee from "@/components/Marquee";
 import SakugaFx from "@/components/SakugaFx";
@@ -225,7 +226,7 @@ export default function Home() {
         <span className="font-mono text-sm font-bold tracking-tight">
           Anson Boby
         </span>
-        <nav className="flex gap-5 text-[13px] font-medium uppercase tracking-wider text-dim">
+        <nav className="flex items-center gap-3 text-[13px] font-medium uppercase tracking-wider text-dim sm:gap-5">
           <a href="#work" className="hover:text-ink">
             Work
           </a>
@@ -235,6 +236,7 @@ export default function Home() {
           <a href="#contact" className="hover:text-ink">
             Contact
           </a>
+          <CommandPalette />
         </nav>
       </header>
 

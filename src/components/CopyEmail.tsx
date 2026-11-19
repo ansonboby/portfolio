@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { copyEmail } from "@/lib/copy-email";
 
 type SakugaButton = HTMLElement & { done: (hold?: number) => void };
-
-export const COPY_EVENT = "copy-email";
 
 export default function CopyEmail({ email }: { email: string }) {
   const buttonRef = useRef<SakugaButton>(null);
@@ -17,17 +16,8 @@ export default function CopyEmail({ email }: { email: string }) {
 
     async function copy() {
       if (!button) return;
-      try {
-        await navigator.clipboard.writeText(email);
-      } catch {
-        // Clipboard is blocked outside secure contexts and by some browsers.
-        window.location.href = `mailto:${email}`;
-        return;
-      }
+      if (!(await copyEmail(email))) return;
       button.done(0);
-      window.dispatchEvent(
-        new CustomEvent(COPY_EVENT, { detail: `${email} copied` }),
-      );
       window.setTimeout(() => button.done(), 2400);
     }
 

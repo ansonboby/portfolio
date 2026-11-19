@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { COPY_EVENT } from "@/components/CopyEmail";
+import { COPY_EVENT } from "@/lib/copy-email";
 
 type SakugaToast = HTMLElement & { show: (message?: string) => void };
 
