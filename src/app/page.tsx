@@ -1,6 +1,9 @@
 import Image from "next/image";
 import CopyEmail from "@/components/CopyEmail";
+import InkCursor from "@/components/InkCursor";
+import Marquee from "@/components/Marquee";
 import SakugaFx from "@/components/SakugaFx";
+import ScrollProgress from "@/components/ScrollProgress";
 import ToastHost from "@/components/ToastHost";
 import { alsoBuilt, links, projects, stack, type Project } from "@/lib/projects";
 
@@ -50,11 +53,21 @@ function Card({ project, index }: { project: Project; index: number }) {
       data-fx-delay={index * 90}
       className="group relative flex flex-col border-2 border-ink bg-white shadow-[6px_7px_0_var(--sk-soft)] transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[9px_11px_0_var(--sk-pri)]"
     >
-      <span className="absolute -top-3 -left-1 z-10 bg-ink px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white">
+      <span className="absolute -top-3 -left-1 z-10 bg-ink px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white transition-colors duration-200 group-hover:bg-accent group-hover:text-ink">
         {String(index + 1).padStart(2, "0")}
       </span>
 
-      <div className="relative aspect-[16/10] border-b-2 border-ink bg-[#f4f2ff]">
+      <div className="relative aspect-[16/10] overflow-hidden border-b-2 border-ink bg-[#f4f2ff]">
+        {project.image && project.contain && (
+          <Image
+            src={project.image}
+            alt=""
+            aria-hidden
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="scale-125 object-cover opacity-60 blur-2xl"
+          />
+        )}
         {project.image ? (
           <Image
             src={project.image}
@@ -149,6 +162,8 @@ export default function Home() {
   return (
     <main className="grain mx-auto w-full max-w-5xl px-5 sm:px-8">
       <SakugaFx />
+      <InkCursor />
+      <ScrollProgress />
       <ToastHost />
 
       <header className="relative z-[2] flex flex-wrap items-center justify-between gap-4 border-b-2 border-ink py-4">
@@ -196,16 +211,22 @@ export default function Home() {
             data-fx="hero"
             className="text-[11vw] font-black leading-[0.86] tracking-[-0.03em] sm:text-5xl lg:text-[4.4rem]"
           >
-            I build things
-            <br />
-            that have to be
-            <br />
-            <span className="relative inline-block">
-              <span
-                aria-hidden
-                className="absolute inset-x-[-2%] bottom-[6%] z-0 h-[38%] -rotate-1 bg-accent/45"
-              />
-              <span className="relative z-10">defensible</span>
+            <span className="mline">
+              <span>I build things</span>
+            </span>
+            <span className="mline">
+              <span>that have to be</span>
+            </span>
+            <span className="mline">
+              <span>
+                <span className="relative inline-block">
+                  <span
+                    aria-hidden
+                    className="absolute inset-x-[-2%] bottom-[6%] z-0 h-[38%] -rotate-1 bg-accent/45"
+                  />
+                  <span className="relative z-10">defensible</span>
+                </span>
+              </span>
             </span>
           </h1>
 
@@ -271,7 +292,18 @@ export default function Home() {
         </aside>
       </section>
 
-      <section id="work" className="scroll-mt-8 border-t-2 border-ink py-14">
+      <Marquee
+        items={[
+          "PYRO-0G",
+          "twila",
+          "sadya-scan",
+          "PlateWise",
+          "omarchy-localsend",
+          "Vamanan GPT",
+        ]}
+      />
+
+      <section id="work" className="scroll-mt-8 py-14">
         <SectionHead
           kicker="01 — selected work"
           title="Six things, no filler"
@@ -296,7 +328,7 @@ export default function Home() {
                 href={item.repo}
                 target="_blank"
                 rel="noreferrer"
-                className="shrink-0 font-semibold underline decoration-ink/20 decoration-1 underline-offset-4 hover:decoration-accent hover:decoration-2"
+                className="shrink-0 font-semibold underline decoration-transparent decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
               >
                 {item.name}
               </a>
@@ -308,7 +340,7 @@ export default function Home() {
 
       <section id="about" className="scroll-mt-8 border-t-2 border-ink py-14">
         <SectionHead kicker="03 — about" title="How I work" />
-        <div className="grid max-w-3xl gap-5 text-base leading-relaxed text-dim">
+        <div className="grid max-w-[56ch] gap-5 text-base leading-relaxed text-dim">
           <p>
             I&apos;m finishing a B.Tech in Computer Science at CE Kallooppara,
             Kerala. Most of what I build starts with a data source that
@@ -381,8 +413,26 @@ export default function Home() {
         </ul>
       </section>
 
-      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-ink/20 py-6 font-mono text-[11px] uppercase tracking-wider text-dim">
-        <span>Anson Boby · 2026</span>
+      {/* Poster ending: the name drawn as one scaled SVG so it always fits the column exactly. */}
+      <div aria-hidden className="overflow-hidden border-t-2 border-ink pt-6">
+        <svg viewBox="0 0 1000 110" className="block w-full text-ink" role="presentation">
+          <text
+            x="0"
+            y="102"
+            fontSize="140"
+            fontWeight="900"
+            letterSpacing="-5"
+            textLength="1000"
+            lengthAdjust="spacingAndGlyphs"
+            fill="currentColor"
+          >
+            ANSON BOBY<tspan fill="#ff5fa8">.</tspan>
+          </text>
+        </svg>
+      </div>
+
+      <footer className="flex flex-wrap items-center justify-between gap-3 py-6 font-mono text-[11px] uppercase tracking-wider text-dim">
+        <span>Kerala, India · 2026</span>
         <span>Effects by Sakuga VFX</span>
       </footer>
     </main>

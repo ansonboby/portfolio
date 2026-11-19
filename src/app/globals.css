@@ -88,6 +88,121 @@ sakuga-button::part(button) {
   text-orientation: mixed;
 }
 
+/* Headline arrives as three clipped lines instead of a fade. The h1 keeps the
+   Sakuga trigger but hands its own reveal to the lines. */
+h1[data-fx] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.mline {
+  display: block;
+  overflow: hidden;
+  /* room for descenders the 0.86 line-height would otherwise clip */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.mline > span {
+  display: block;
+  transform: translateY(118%);
+  transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+h1[data-fx].is-in .mline > span {
+  transform: none;
+}
+
+h1[data-fx] .mline:nth-child(1) > span {
+  transition-delay: 40ms;
+}
+h1[data-fx] .mline:nth-child(2) > span {
+  transition-delay: 130ms;
+}
+h1[data-fx] .mline:nth-child(3) > span {
+  transition-delay: 220ms;
+}
+
+/* Infinite strip. Every item carries its own trailing gap, so the duplicated
+   list is exactly twice the width and -50% loops without a seam. */
+@keyframes marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee {
+  animation: marquee-x 26s linear infinite;
+  will-change: transform;
+}
+
+.marquee-rev {
+  animation-direction: reverse;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Ink cursor. The class is only added at runtime on fine pointers, so with no
+   JS or on a phone the native cursor is untouched. */
+.has-ink-cursor,
+.has-ink-cursor * {
+  cursor: none !important;
+}
+
+.ink-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  will-change: transform;
+}
+
+.ink-cursor-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--sk-acc);
+}
+
+.ink-cursor-ring {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--sk-ink);
+  border-radius: 999px;
+  transition:
+    opacity 0.2s ease,
+    width 0.22s ease,
+    height 0.22s ease,
+    border-radius 0.22s ease,
+    background-color 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.ink-cursor-ring.is-hot {
+  width: 54px;
+  height: 54px;
+  border-color: var(--sk-acc);
+  background: color-mix(in srgb, var(--sk-acc) 10%, transparent);
+}
+
+.ink-cursor-ring.is-text {
+  width: 2px;
+  height: 24px;
+  border: 0;
+  border-radius: 1px;
+  background: var(--sk-ink);
+}
+
+
 /* Paper grain: one tiny tiled SVG, no image request. */
 .grain::before {
   content: "";
@@ -118,5 +233,14 @@ sakuga-button::part(button) {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .mline > span {
+    transform: none;
+    transition: none;
+  }
+
+  .marquee {
+    animation: none;
   }
 }
