@@ -1,5 +1,6 @@
 import Image from "next/image";
 import CopyEmail from "@/components/CopyEmail";
+import SakugaFx from "@/components/SakugaFx";
 import ToastHost from "@/components/ToastHost";
 import { alsoBuilt, links, projects, stack, type Project } from "@/lib/projects";
 
@@ -11,9 +12,48 @@ function Tag({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Card({ project }: { project: Project }) {
+function SectionHead({
+  kicker,
+  title,
+  aside,
+}: {
+  kicker: string;
+  title: string;
+  aside?: string;
+}) {
   return (
-    <article className="group flex flex-col border-2 border-ink bg-white shadow-[6px_7px_0_var(--sk-soft)] transition-shadow duration-200 hover:shadow-[6px_7px_0_var(--sk-pri)]">
+    <div
+      data-fx="head"
+      className="mb-9 flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink pb-3"
+    >
+      <div className="flex flex-col gap-1.5">
+        <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
+          {kicker}
+        </span>
+        <h2 className="ink text-3xl font-black tracking-tight sm:text-4xl">
+          {title}
+        </h2>
+      </div>
+      {aside && (
+        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-dim">
+          {aside}
+        </span>
+      )}
+    </div>
+  );
+}
+
+function Card({ project, index }: { project: Project; index: number }) {
+  return (
+    <article
+      data-fx="card"
+      data-fx-delay={index * 90}
+      className="group relative flex flex-col border-2 border-ink bg-white shadow-[6px_7px_0_var(--sk-soft)] transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[9px_11px_0_var(--sk-pri)]"
+    >
+      <span className="absolute -top-3 -left-1 z-10 bg-ink px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white">
+        {String(index + 1).padStart(2, "0")}
+      </span>
+
       <div className="relative aspect-[16/10] border-b-2 border-ink bg-[#f4f2ff]">
         {project.image ? (
           <Image
@@ -21,14 +61,14 @@ function Card({ project }: { project: Project }) {
             alt={`${project.name} screenshot`}
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover object-top"
+            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (
           <div className="halftone flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
             <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-dim">
               {project.plate?.kicker}
             </span>
-            <span className="font-mono text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            <span className="ink font-mono text-2xl font-bold tracking-tight sm:text-3xl">
               {project.plate?.line}
             </span>
           </div>
@@ -75,9 +115,11 @@ function Card({ project }: { project: Project }) {
 
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-5xl px-5 sm:px-8">
+    <main className="grain mx-auto w-full max-w-5xl px-5 sm:px-8">
+      <SakugaFx />
       <ToastHost />
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-ink py-4">
+
+      <header className="relative z-[2] flex flex-wrap items-center justify-between gap-4 border-b-2 border-ink py-4">
         <span className="font-mono text-sm font-bold tracking-tight">
           Anson Boby
         </span>
@@ -94,32 +136,57 @@ export default function Home() {
         </nav>
       </header>
 
-      {/* No overflow-hidden here: the button's burst is drawn inside the element
-          and a clipping parent would cut it off. */}
-      <section className="grid gap-8 py-16 sm:py-24 lg:grid-cols-[1.35fr_1fr] lg:items-end">
+      {/* No overflow-hidden anywhere near this: the button's burst is drawn inside
+          the element and a clipping parent would cut it off. */}
+      <section className="relative grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+        >
+          <div className="speedlines absolute inset-x-[-40vw] top-0 h-full opacity-70" />
+        </div>
+
+        {/* Manga margin note, hidden on small screens where there is no room. */}
+        <span
+          aria-hidden
+          className="side-label absolute right-0 top-16 hidden font-mono text-[10px] uppercase tracking-[0.3em] text-dim/60 lg:block"
+        >
+          vol. 01 — portfolio
+        </span>
+
         <div className="flex flex-col gap-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-dim">
+          <p className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-dim">
+            <span className="inline-block h-1.5 w-1.5 bg-accent" />
             B.Tech CSE · CE Kallooppara · Kerala
           </p>
-          <h1 className="text-5xl font-black leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
-            I build things that have to be{" "}
+
+          <h1
+            data-fx="hero"
+            className="ink text-[13vw] font-black leading-[0.86] tracking-[-0.03em] sm:text-5xl lg:text-[4.4rem]"
+          >
+            I build things
+            <br />
+            that have to be
+            <br />
             <span className="relative inline-block">
-              <span className="relative z-10">defensible</span>
               <span
                 aria-hidden
-                className="absolute inset-x-0 bottom-1 z-0 h-3 bg-accent/40 sm:h-4"
+                className="absolute inset-x-[-2%] bottom-[6%] z-0 h-[38%] -rotate-1 bg-accent/45"
               />
+              <span className="relative z-10">defensible</span>
             </span>
           </h1>
-          <p className="max-w-xl text-base leading-relaxed text-dim sm:text-lg">
+
+          <p className="max-w-lg text-base leading-relaxed text-dim sm:text-lg">
             AI systems, on-device ML, native Linux tooling. Hostile data sources:
             a dataset with gaps, a device with no internet, a firmware that lies
             about its own fan speed.
           </p>
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
               href="#work"
-              className="border-2 border-ink bg-ink px-5 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-[4px_5px_0_var(--sk-soft)] transition-transform hover:-translate-y-0.5"
+              className="group relative border-2 border-ink bg-ink px-5 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-[4px_5px_0_var(--sk-soft)] transition-transform hover:-translate-y-0.5 hover:shadow-[5px_7px_0_var(--sk-pri)]"
             >
               See the work
             </a>
@@ -127,44 +194,67 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="hidden flex-col gap-2 border-l-2 border-ink/15 pl-6 text-[13px] lg:flex">
+        <aside className="flex flex-col gap-4 border-l-2 border-ink/15 pl-5 lg:pl-6">
           <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-dim">
             Right now
           </span>
-          <p className="leading-relaxed text-dim">
-            Finished the NASA Space Apps challenge with a team of six. Studying
-            CSE. Coordinating first-years at TinkerHub. Shipping things and
-            writing them down.
+          <p className="text-[13px] leading-relaxed text-dim">
+            Shipped a NASA Space Apps entry with a team of six. Studying CSE.
+            Coordinating first-years at TinkerHub. Building things and writing
+            them down.
           </p>
-          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-wider text-dim">
+          <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1.5 font-mono text-[11px] uppercase tracking-wider text-dim">
             {stack.map((s) => (
-              <span key={s}>{s}</span>
+              <li key={s} className="border border-ink/15 px-1.5 py-0.5">
+                {s}
+              </li>
             ))}
+          </ul>
+          <div className="mt-2 flex gap-4 font-mono text-[11px] uppercase tracking-wider">
+            <a
+              href={links.github}
+              target="_blank"
+              rel="noreferrer"
+              className="underline decoration-ink/25 underline-offset-4 hover:decoration-accent hover:decoration-2"
+            >
+              GitHub
+            </a>
+            <a
+              href={links.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="underline decoration-ink/25 underline-offset-4 hover:decoration-accent hover:decoration-2"
+            >
+              LinkedIn
+            </a>
+            <a
+              href={links.x}
+              target="_blank"
+              rel="noreferrer"
+              className="underline decoration-ink/25 underline-offset-4 hover:decoration-accent hover:decoration-2"
+            >
+              X
+            </a>
           </div>
-        </div>
+        </aside>
       </section>
 
       <section id="work" className="scroll-mt-8 border-t-2 border-ink py-14">
-        <div className="mb-8 flex items-baseline justify-between gap-4">
-          <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
-            Selected work
-          </h2>
-          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-dim">
-            {projects.length} projects
-          </span>
-        </div>
+        <SectionHead
+          kicker="01 — selected work"
+          title="Six things, no filler"
+          aside={`${projects.length} projects`}
+        />
         <div className="grid gap-6 sm:grid-cols-2">
-          {projects.map((project) => (
-            <Card key={project.name} project={project} />
+          {projects.map((project, i) => (
+            <Card key={project.name} project={project} index={i} />
           ))}
         </div>
       </section>
 
-      <section className="border-t-2 border-ink py-12">
-        <h2 className="mb-5 font-mono text-[11px] uppercase tracking-[0.18em] text-dim">
-          Also built
-        </h2>
-        <ul className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
+      <section id="also" className="scroll-mt-8 border-t-2 border-ink py-14">
+        <SectionHead kicker="02 — the rest" title="Also built" />
+        <ul className="grid gap-x-10 gap-y-3 sm:grid-cols-2">
           {alsoBuilt.map((item) => (
             <li
               key={item.name}
@@ -174,7 +264,7 @@ export default function Home() {
                 href={item.repo}
                 target="_blank"
                 rel="noreferrer"
-                className="font-semibold underline decoration-ink/20 decoration-1 underline-offset-4 hover:decoration-accent hover:decoration-2"
+                className="shrink-0 font-semibold underline decoration-ink/20 decoration-1 underline-offset-4 hover:decoration-accent hover:decoration-2"
               >
                 {item.name}
               </a>
@@ -185,10 +275,8 @@ export default function Home() {
       </section>
 
       <section id="about" className="scroll-mt-8 border-t-2 border-ink py-14">
-        <h2 className="mb-6 text-2xl font-black tracking-tight sm:text-3xl">
-          About
-        </h2>
-        <div className="grid max-w-3xl gap-4 text-base leading-relaxed text-dim">
+        <SectionHead kicker="03 — about" title="How I work" />
+        <div className="grid max-w-3xl gap-5 text-base leading-relaxed text-dim">
           <p>
             I&apos;m finishing a B.Tech in Computer Science at CE Kallooppara,
             Kerala. Most of what I build starts with a data source that
@@ -199,14 +287,13 @@ export default function Home() {
           </p>
           <p>
             So I write the pipeline that makes the source usable, then the thing
-            that makes it legible. That usually means Python and TypeScript for
-            the work, Rust and QML when it has to live in a Linux bar, Kotlin
-            when it has to be on a phone.
+            that makes it legible. Python and TypeScript for the work, Rust and
+            QML when it has to live in a Linux bar, Kotlin when it has to be on a
+            phone.
           </p>
-          <p>
-            I led a team of six at NASA Space Apps 2026. Before that: TinkerHub
-            first-year coordinator, an Android camera that pixelates faces
-            before saving, and a few too many bar widgets.
+          <p className="border-l-2 border-accent pl-4 text-ink">
+            I&apos;d rather ship something that shows its error bars than
+            something that claims to be right.
           </p>
         </div>
       </section>
@@ -215,9 +302,7 @@ export default function Home() {
         id="contact"
         className="scroll-mt-8 border-t-2 border-ink py-14 pb-24"
       >
-        <h2 className="mb-3 text-2xl font-black tracking-tight sm:text-3xl">
-          Say something
-        </h2>
+        <SectionHead kicker="04 — contact" title="Say something" />
         <p className="mb-7 max-w-lg text-base leading-relaxed text-dim">
           Open to internships, freelance, and anything where the problem is
           harder than the framework.
@@ -227,17 +312,32 @@ export default function Home() {
         </div>
         <ul className="flex flex-wrap gap-x-7 gap-y-2 text-sm font-semibold uppercase tracking-wider">
           <li>
-            <a href={links.github} target="_blank" rel="noreferrer" className="hover:text-accent">
+            <a
+              href={links.github}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-accent"
+            >
               GitHub
             </a>
           </li>
           <li>
-            <a href={links.linkedin} target="_blank" rel="noreferrer" className="hover:text-accent">
+            <a
+              href={links.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-accent"
+            >
               LinkedIn
             </a>
           </li>
           <li>
-            <a href={links.x} target="_blank" rel="noreferrer" className="hover:text-accent">
+            <a
+              href={links.x}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-accent"
+            >
               X
             </a>
           </li>

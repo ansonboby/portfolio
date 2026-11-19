@@ -11,7 +11,6 @@
   --sk-acc: #ff5fa8;
 
   --paper: #fffdf8;
-  --rule: #1d1a4a;
 }
 
 @theme inline {
@@ -30,12 +29,6 @@ html {
   background: var(--paper);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
 body {
   background: var(--paper);
   color: var(--sk-ink);
@@ -49,8 +42,70 @@ sakuga-button:focus-visible {
   border-radius: 6px;
 }
 
-/* Halftone dots, drawn once instead of an image. */
+/* Halftone dots, drawn once instead of shipped as an image. */
 .halftone {
   background-image: radial-gradient(var(--sk-soft) 1.5px, transparent 1.6px);
   background-size: 12px 12px;
+}
+
+/* Scroll reveal: elements start displaced, then snap in on the spring-ish curve. */
+[data-fx] {
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.62s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+[data-fx].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Ink bleed on the big display type. */
+.ink {
+  text-shadow: 2px 3px 0 var(--sk-soft);
+}
+
+/* Vertical label, like a manga margin note. */
+.side-label {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Paper grain: one tiny tiled SVG, no image request. */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.4;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
+}
+
+/* Speed lines behind the hero, fixed so they don't scroll with content. */
+.speedlines {
+  background-image: repeating-linear-gradient(
+    100deg,
+    transparent 0 7px,
+    color-mix(in srgb, var(--sk-soft) 45%, transparent) 7px 8px
+  );
+  mask-image: linear-gradient(to right, transparent, black 30%, black 70%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-fx] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .ink {
+    text-shadow: none;
+  }
 }
