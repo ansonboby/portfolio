@@ -82,6 +82,20 @@ sakuga-button::part(button) {
   background-size: 12px 12px;
 }
 
+/* A featured plate is a wide panel, so its type has to scale with the panel,
+   not the viewport — a 480px column and a 710px column need different sizes. */
+.plate-feature {
+  container-type: inline-size;
+}
+
+.plate-feature .plate-hero {
+  font-size: clamp(2rem, 10.5cqw, 4.2rem);
+}
+
+.plate-feature .plate-rows {
+  font-size: clamp(11px, 2.2cqw, 14px);
+}
+
 /* Vertical label, like a manga margin note. */
 .side-label {
   writing-mode: vertical-rl;

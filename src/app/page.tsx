@@ -7,6 +7,8 @@ import ScrollProgress from "@/components/ScrollProgress";
 import ToastHost from "@/components/ToastHost";
 import { alsoBuilt, links, projects, stack, type Project } from "@/lib/projects";
 
+const featured = projects.filter((project) => project.feature);
+
 function Tag({ children }: { children: React.ReactNode }) {
   return (
     <span className="border border-ink/25 px-2 py-0.5 text-[11px] font-medium uppercase tracking-wider text-dim">
@@ -46,18 +48,38 @@ function SectionHead({
   );
 }
 
-function Card({ project, index }: { project: Project; index: number }) {
+function Card({
+  project,
+  index,
+  feature = false,
+  flip = false,
+}: {
+  project: Project;
+  index: number;
+  feature?: boolean;
+  flip?: boolean;
+}) {
   return (
     <article
       data-fx="card"
       data-fx-delay={index * 90}
-      className="group relative flex flex-col border-2 border-ink bg-white shadow-[6px_7px_0_var(--sk-soft)] transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[9px_11px_0_var(--sk-pri)]"
+      className={`group relative flex flex-col border-2 border-ink bg-white shadow-[6px_7px_0_var(--sk-soft)] transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[9px_11px_0_var(--sk-pri)] ${
+        feature ? "sm:col-span-2 lg:grid lg:grid-cols-2" : ""
+      }`}
     >
       <span className="absolute -top-3 -left-1 z-10 bg-ink px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white transition-colors duration-200 group-hover:bg-accent group-hover:text-ink">
         {String(index + 1).padStart(2, "0")}
       </span>
 
-      <div className="relative aspect-[16/10] overflow-hidden border-b-2 border-ink bg-[#f4f2ff]">
+      <div
+        className={`relative aspect-[16/10] overflow-hidden border-b-2 border-ink bg-[#f4f2ff] ${
+          feature
+            ? `lg:aspect-auto lg:h-full lg:border-b-0 ${
+                flip ? "lg:order-2 lg:border-l-2" : "lg:border-r-2"
+              }`
+            : ""
+        }`}
+      >
         {project.image && project.contain && (
           <Image
             src={project.image}
@@ -77,11 +99,17 @@ function Card({ project, index }: { project: Project; index: number }) {
             className={
               project.contain
                 ? "object-contain object-center p-4"
-                : "object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                : `object-cover transition-transform duration-500 group-hover:scale-[1.03] ${
+                    feature ? "object-center" : "object-top"
+                  }`
             }
           />
         ) : project.plate ? (
-          <div className="plate-dark relative flex h-full flex-col p-4 font-mono text-white">
+          <div
+            className={`plate-dark relative flex h-full flex-col font-mono text-white ${
+              feature ? "plate-feature p-4 lg:p-6" : "p-4"
+            }`}
+          >
             <div className="flex items-center gap-2 border-b border-white/15 pb-2.5">
               <span className="flex gap-1">
                 <i className="h-1.5 w-1.5 rounded-full bg-accent/80" />
@@ -94,11 +122,19 @@ function Card({ project, index }: { project: Project; index: number }) {
             </div>
 
             <span className="mt-auto mb-2 block h-[3px] w-7 bg-accent" />
-            <p className="text-[clamp(1.5rem,4.6vw,2.1rem)] font-bold leading-tight tracking-tight">
+            <p
+              className={`font-bold leading-tight tracking-tight ${
+                feature ? "plate-hero" : "text-[clamp(1.5rem,4.6vw,2.1rem)]"
+              }`}
+            >
               {project.plate.hero}
             </p>
 
-            <dl className="mt-3 mb-auto flex flex-col gap-1 text-[11px] leading-relaxed">
+            <dl
+              className={`mt-3 mb-auto flex flex-col gap-1 leading-relaxed ${
+                feature ? "plate-rows" : "text-[11px]"
+              }`}
+            >
               {project.plate.rows.map(([k, v]) => (
                 <div key={k} className="flex gap-3">
                   <dt className="w-[3.6rem] shrink-0 text-accent/90">{k}</dt>
@@ -120,9 +156,15 @@ function Card({ project, index }: { project: Project; index: number }) {
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 p-5">
+      <div
+        className={`flex flex-1 flex-col gap-3 p-5 ${
+          feature ? `lg:justify-center lg:gap-4 lg:p-8 ${flip ? "lg:order-1" : ""}` : ""
+        }`}
+      >
         <div className="flex items-baseline justify-between gap-3">
-          <h3 className="text-lg font-bold tracking-tight">{project.name}</h3>
+          <h3 className={`text-lg font-bold tracking-tight ${feature ? "lg:text-2xl" : ""}`}>
+            {project.name}
+          </h3>
           <div className="flex shrink-0 gap-3 text-[11px] font-semibold uppercase tracking-wider">
             {project.live && (
               <a
@@ -145,7 +187,9 @@ function Card({ project, index }: { project: Project; index: number }) {
           </div>
         </div>
 
-        <p className="font-semibold leading-snug">{project.pitch}</p>
+        <p className={`font-semibold leading-snug ${feature ? "lg:text-xl" : ""}`}>
+          {project.pitch}
+        </p>
         <p className="text-sm leading-relaxed text-dim">{project.detail}</p>
 
         <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
@@ -311,7 +355,13 @@ export default function Home() {
         />
         <div className="grid gap-6 sm:grid-cols-2">
           {projects.map((project, i) => (
-            <Card key={project.name} project={project} index={i} />
+            <Card
+              key={project.name}
+              project={project}
+              index={i}
+              feature={project.feature}
+              flip={project.feature && featured.indexOf(project) % 2 === 1}
+            />
           ))}
         </div>
       </section>
@@ -340,25 +390,27 @@ export default function Home() {
 
       <section id="about" className="scroll-mt-8 border-t-2 border-ink py-14">
         <SectionHead kicker="03 — about" title="How I work" />
-        <div className="grid max-w-[56ch] gap-5 text-base leading-relaxed text-dim">
-          <p>
-            I&apos;m finishing a B.Tech in Computer Science at CE Kallooppara,
-            Kerala. Most of what I build starts with a data source that
-            doesn&apos;t want to cooperate — sixty years of NASA combustion
-            papers that don&apos;t state their oxygen levels, a smartwatch SDK
-            with no documentation, an embedded controller that reports a fan
-            speed of zero.
-          </p>
-          <p>
-            So I write the pipeline that makes the source usable, then the thing
-            that makes it legible. Python and TypeScript for the work, Rust and
-            QML when it has to live in a Linux bar, Kotlin when it has to be on a
-            phone.
-          </p>
-          <p className="border-l-2 border-accent pl-4 text-ink">
+        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+          <p className="border-l-2 border-accent pl-5 text-xl font-medium leading-snug text-ink lg:text-2xl">
             I&apos;d rather ship something that shows its error bars than
             something that claims to be right.
           </p>
+          <div className="grid max-w-[56ch] gap-5 text-base leading-relaxed text-dim">
+            <p>
+              I&apos;m finishing a B.Tech in Computer Science at CE Kallooppara,
+              Kerala. Most of what I build starts with a data source that
+              doesn&apos;t want to cooperate — sixty years of NASA combustion
+              papers that don&apos;t state their oxygen levels, a smartwatch SDK
+              with no documentation, an embedded controller that reports a fan
+              speed of zero.
+            </p>
+            <p>
+              So I write the pipeline that makes the source usable, then the
+              thing that makes it legible. Python and TypeScript for the work,
+              Rust and QML when it has to live in a Linux bar, Kotlin when it
+              has to be on a phone.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -367,50 +419,55 @@ export default function Home() {
         className="scroll-mt-8 border-t-2 border-ink py-14 pb-24"
       >
         <SectionHead kicker="04 — contact" title="Say something" />
-        <p className="mb-7 max-w-lg text-base leading-relaxed text-dim">
-          Open to internships, freelance, and anything where the problem is
-          harder than the framework.
-        </p>
-        <div className="mb-10">
-          <CopyEmail email={links.email} />
-        </div>
-        <ul className="flex flex-wrap gap-x-7 gap-y-2 text-sm font-semibold uppercase tracking-wider">
-          <li>
+        <div className="grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
+          <div>
+            <p className="max-w-[46ch] text-xl leading-relaxed text-ink sm:text-2xl">
+              Open to internships, freelance, and anything where the problem is
+              harder than the framework.
+            </p>
             <a
-              href={links.github}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-accent"
+              href={`mailto:${links.email}`}
+              className="mt-6 inline-block break-all font-mono text-lg font-bold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent sm:text-xl"
             >
-              GitHub
-            </a>
-          </li>
-          <li>
-            <a
-              href={links.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-accent"
-            >
-              LinkedIn
-            </a>
-          </li>
-          <li>
-            <a
-              href={links.x}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-accent"
-            >
-              X
-            </a>
-          </li>
-          <li>
-            <a href={`mailto:${links.email}`} className="hover:text-accent">
               {links.email}
             </a>
-          </li>
-        </ul>
+          </div>
+          <div className="flex flex-col items-start gap-7 lg:pb-1">
+            <CopyEmail email={links.email} />
+            <ul className="flex flex-wrap gap-x-7 gap-y-2 text-sm font-semibold uppercase tracking-wider">
+              <li>
+                <a
+                  href={links.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-accent"
+                >
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href={links.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-accent"
+                >
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a
+                  href={links.x}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-accent"
+                >
+                  X
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
       </section>
 
       {/* Poster ending: the name drawn as one scaled SVG so it always fits the column exactly. */}

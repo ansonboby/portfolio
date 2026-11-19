@@ -10,6 +10,8 @@ export type Project = {
   repo: string;
   /** Terminal plate for projects with no screenshot. */
   plate?: { path: string; hero: string; rows: [string, string][]; note: string };
+  /** Full-width lead card on desktop. */
+  feature?: boolean;
 };
 
 export const projects: Project[] = [
@@ -22,6 +24,25 @@ export const projects: Project[] = [
     image: "/work/pyro-0g.png",
     live: "https://pyro-0g.vercel.app",
     repo: "https://github.com/ansonboby/flame-in-freefall",
+    feature: true,
+  },
+  {
+    name: "twila",
+    pitch: "A 421M model decides how hard the 8.8B model should think.",
+    detail:
+      "System 1 routes, System 2 reasons. \"What's 2+2\" gets 2k tokens and no thinking; an AIME problem gets 16k and full reasoning. Runs on a 15 GB laptop with no GPU, logs a receipt for every turn, and ships an eval that compares routed against one-size-fits-all. The 8.8B reasoner is TwIL-8B, which its model card benchmarks at 88–93% of frontier on several reasoning suites.",
+    tags: ["Python", "llama.cpp", "Routing"],
+    repo: "https://github.com/ansonboby/twila",
+    feature: true,
+    plate: {
+      path: "twila",
+      hero: "421M → 8.8B",
+      rows: [
+        ["ask", "421M picks the effort"],
+        ["then", "8.8B writes the answer"],
+      ],
+      note: "no api · local only",
+    },
   },
   {
     name: "PlateWise",
@@ -32,23 +53,6 @@ export const projects: Project[] = [
     image: "/work/platewise.png",
     live: "https://platewise-bice.vercel.app",
     repo: "https://github.com/ansonboby/platewise",
-  },
-  {
-    name: "twila",
-    pitch: "A 421M model decides how hard the 8.8B model should think.",
-    detail:
-      "System 1 routes, System 2 reasons. \"What's 2+2\" gets 2k tokens and no thinking; an AIME problem gets 16k and full reasoning. Runs on a 15 GB laptop with no GPU, logs a receipt for every turn, and ships an eval that compares routed against one-size-fits-all. The 8.8B reasoner is TwIL-8B, which its model card benchmarks at 88–93% of frontier on several reasoning suites.",
-    tags: ["Python", "llama.cpp", "Routing"],
-    repo: "https://github.com/ansonboby/twila",
-    plate: {
-      path: "twila",
-      hero: "421M → 8.8B",
-      rows: [
-        ["ask", "421M picks the effort"],
-        ["then", "8.8B writes the answer"],
-      ],
-      note: "no api · local only",
-    },
   },
   {
     name: "omarchy-localsend",
