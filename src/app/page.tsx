@@ -401,26 +401,42 @@ export default function Home() {
 
       <section id="about" className="scroll-mt-8 border-t-2 border-ink py-14">
         <SectionHead kicker="03 — about" title="How I work" />
-        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-          <p className="border-l-2 border-accent pl-5 text-xl font-medium leading-snug text-ink lg:text-2xl">
-            I&apos;d rather ship something that shows its error bars than
-            something that claims to be right.
-          </p>
-          <div className="grid max-w-[56ch] gap-5 text-base leading-relaxed text-dim">
-            <p>
-              I&apos;m finishing a B.Tech in Computer Science at CE Kallooppara,
-              Kerala. Most of what I build starts with a data source that
-              doesn&apos;t want to cooperate — sixty years of NASA combustion
-              papers that don&apos;t state their oxygen levels, a smartwatch SDK
-              with no documentation, an embedded controller that reports a fan
-              speed of zero.
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-14">
+          <figure className="max-w-[340px] border-2 border-ink bg-white p-2 shadow-[6px_7px_0_var(--sk-soft)]">
+            <Image
+              src="/anson-portrait.jpg"
+              alt="Portrait of Anson Boby"
+              width={680}
+              height={850}
+              sizes="(min-width: 1024px) 340px, 80vw"
+              className="block w-full"
+            />
+            <figcaption className="flex items-center justify-between gap-3 pt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-dim">
+              <span>Anson Boby</span>
+              <span>Kerala, 2026</span>
+            </figcaption>
+          </figure>
+          <div>
+            <p className="text-xl font-medium leading-snug text-ink lg:text-2xl">
+              I&apos;d rather ship something that shows its error bars than
+              something that claims to be right.
             </p>
-            <p>
-              So I write the pipeline that makes the source usable, then the
-              thing that makes it legible. Python and TypeScript for the work,
-              Rust and QML when it has to live in a Linux bar, Kotlin when it
-              has to be on a phone.
-            </p>
+            <div className="mt-6 grid max-w-[56ch] gap-5 text-base leading-relaxed text-dim">
+              <p>
+                I&apos;m finishing a B.Tech in Computer Science at CE Kallooppara,
+                Kerala. Most of what I build starts with a data source that
+                doesn&apos;t want to cooperate — sixty years of NASA combustion
+                papers that don&apos;t state their oxygen levels, a smartwatch SDK
+                with no documentation, an embedded controller that reports a fan
+                speed of zero.
+              </p>
+              <p>
+                So I write the pipeline that makes the source usable, then the
+                thing that makes it legible. Python and TypeScript for the work,
+                Rust and QML when it has to live in a Linux bar, Kotlin when it
+                has to be on a phone.
+              </p>
+            </div>
           </div>
         </div>
       </section>
