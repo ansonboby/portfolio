@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
+/* Sakuga VFX palette — manga paper, violet line, pink accent. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --sk-card: #ffffff;
+  --sk-ink: #1d1a4a;
+  --sk-dim: #6b668f;
+  --sk-soft: #b8b3ff;
+  --sk-pri: #8f8df7;
+  --sk-pri-ink: #1d1a4a;
+  --sk-acc: #ff5fa8;
+
+  --paper: #fffdf8;
+  --rule: #1d1a4a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-ink: var(--sk-ink);
+  --color-dim: var(--sk-dim);
+  --color-soft: var(--sk-soft);
+  --color-accent: var(--sk-acc);
+  --color-pri: var(--sk-pri);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  background: var(--paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--sk-ink);
+  font-family: var(--font-geist-sans), -apple-system, system-ui, sans-serif;
+}
+
+/* The library ships focus styles inside shadow DOM only; keep the host visible too. */
+sakuga-button:focus-visible {
+  outline: 2.5px solid var(--sk-acc);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+/* Halftone dots, drawn once instead of an image. */
+.halftone {
+  background-image: radial-gradient(var(--sk-soft) 1.5px, transparent 1.6px);
+  background-size: 12px 12px;
 }
