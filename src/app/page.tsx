@@ -402,8 +402,12 @@ export default function Home() {
       </section>
 
       <section id="about" className="scroll-mt-8 border-t-2 border-ink py-14">
-        <SectionHead kicker="03 — about" title="How I work" />
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-14">
+        <SectionHead kicker="03 — about" title="Author's note" />
+        <p className="mb-10 max-w-[26ch] text-2xl font-medium leading-snug text-ink sm:text-3xl">
+          I&apos;d rather ship the version that shows its 80% than the one that
+          claims to be right.
+        </p>
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-stretch lg:gap-14">
           <figure className="flex max-w-[340px] flex-col border-2 border-ink bg-white p-2 shadow-[6px_7px_0_var(--sk-soft)]">
             <Image
               src="/about-portrait.webp"
@@ -418,48 +422,26 @@ export default function Home() {
               <span>Kerala, 2026</span>
             </figcaption>
           </figure>
-          <div>
-            <p className="text-xl font-medium leading-snug text-ink lg:text-2xl">
-              I&apos;d rather ship something that shows its error bars than
-              something that claims to be right.
-            </p>
-            <div className="mt-6 grid max-w-[56ch] gap-5 text-base leading-relaxed text-dim">
+          <div className="flex flex-col">
+            <div className="grid max-w-[56ch] gap-5 text-base leading-relaxed text-dim">
               <p>
-                I&apos;m in my first year of a B.Tech in Computer Science at CE
-                Kallooppara, Kerala, where I coordinate TinkerHub for the
-                first-years. Most of what I build starts with a data source that
-                doesn&apos;t want to cooperate — sixty years of NASA combustion
-                papers that don&apos;t state their oxygen levels, a smartwatch SDK
-                with no documentation, an embedded controller that reports a fan
-                speed of zero.
+                I&apos;m Anson, in my first year of a B.Tech in Computer Science
+                at CE Kallooppara in Kerala, and first-year coordinator of the
+                TinkerHub chapter there. Most of what I build starts with a
+                source that won&apos;t cooperate, and my job is to make the
+                answer hold up anyway.
               </p>
               <p>
-                So I write the pipeline that makes the source usable, then the
-                thing that makes it legible. Python and TypeScript for the work,
-                Rust and QML when it has to live in a Linux bar, Kotlin when it
-                has to be on a phone.
+                At NASA Space Apps 2026 I led six people to PYRO-0G, a
+                fire-safety cockpit over microgravity combustion data, where 80%
+                of 25 records are dual-model verified and the rest are flagged
+                rather than hidden. twila runs a 421M router that decides how
+                hard an 8.8B model reasons, on a 15 GB laptop with no GPU.
               </p>
             </div>
-            <dl className="mt-8 grid max-w-[56ch] gap-x-8 gap-y-2 border-t-2 border-ink/15 pt-4 font-mono text-[11px] leading-relaxed sm:grid-cols-2">
-              <div className="flex gap-3">
-                <dt className="w-[3.2rem] shrink-0 text-accent">base</dt>
-                <dd className="text-dim">kerala, india</dd>
-              </div>
-              <div className="flex gap-3">
-                <dt className="w-[3.2rem] shrink-0 text-accent">study</dt>
-                <dd className="text-dim">b.tech cse</dd>
-              </div>
-              <div className="flex gap-3">
-                <dt className="w-[3.2rem] shrink-0 text-accent">led</dt>
-                <dd className="text-dim">six @ nasa space apps</dd>
-              </div>
-              <div className="flex gap-3">
-                <dt className="w-[3.2rem] shrink-0 text-accent">stack</dt>
-                <dd className="text-dim">py / ts / rust / qml</dd>
-              </div>
-            </dl>
-            <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-dim/70">
-              six projects, no filler
+            <p className="mt-8 flex items-center gap-2 border-t-2 border-ink/15 pt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-dim lg:mt-auto">
+              <span aria-hidden className="inline-block h-1.5 w-1.5 shrink-0 bg-accent" />
+              First year of college. 26 public repositories.
             </p>
           </div>
         </div>
