@@ -403,12 +403,12 @@ export default function Home() {
 
       <section id="about" className="scroll-mt-8 border-t-2 border-ink py-14">
         <SectionHead kicker="03 — about" title="Author's note" />
-        <p className="mb-10 max-w-[26ch] text-2xl font-medium leading-snug text-ink sm:text-3xl">
+        <p className="mb-10 max-w-[26ch] text-2xl font-medium leading-snug text-balance text-ink sm:text-3xl lg:max-w-none lg:text-[42px] lg:font-extrabold lg:leading-[1.14]">
           I&apos;d rather ship the version that shows its 80% than the one that
           claims to be right.
         </p>
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-stretch lg:gap-14">
-          <figure className="flex max-w-[340px] flex-col border-2 border-ink bg-white p-2 shadow-[6px_7px_0_var(--sk-soft)]">
+          <figure className="flex max-w-[340px] flex-col border-2 border-ink bg-white p-2 shadow-[6px_7px_0_var(--sk-soft)] max-sm:max-w-[300px]">
             <Image
               src="/about-portrait.webp"
               alt="Anson Boby, in flat editorial illustration"
@@ -441,7 +441,7 @@ export default function Home() {
             </div>
             <p className="mt-8 flex items-center gap-2 border-t-2 border-ink/15 pt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-dim lg:mt-auto">
               <span aria-hidden className="inline-block h-1.5 w-1.5 shrink-0 bg-accent" />
-              First year of college. 26 public repositories.
+              First year. 26 public repos.
             </p>
           </div>
         </div>
