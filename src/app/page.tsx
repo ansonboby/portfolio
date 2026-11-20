@@ -405,50 +405,14 @@ export default function Home() {
         <SectionHead kicker="03 — about" title="How I work" />
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-14">
           <figure className="flex max-w-[340px] flex-col border-2 border-ink bg-white p-2 shadow-[6px_7px_0_var(--sk-soft)]">
-            <div className="plate-dark flex aspect-[4/5] flex-col p-5 font-mono text-white">
-              <div className="flex items-center gap-2 border-b border-white/15 pb-2.5">
-                <span className="flex gap-1">
-                  <i className="h-1.5 w-1.5 rounded-full bg-accent/80" />
-                  <i className="h-1.5 w-1.5 rounded-full bg-white/20" />
-                  <i className="h-1.5 w-1.5 rounded-full bg-white/20" />
-                </span>
-                <span className="text-[10px] tracking-[0.18em] text-white/55">
-                  ~/anson
-                </span>
-              </div>
-
-              <p className="mt-5 text-[2rem] font-black leading-[0.95] tracking-tight">
-                Anson
-                <br />
-                Boby
-              </p>
-              <p className="mt-2.5 text-[11px] leading-relaxed text-white/60">
-                ai systems · on-device ml · linux
-              </p>
-
-              <dl className="mt-7 flex flex-col gap-2.5 text-[11px] leading-relaxed">
-                <div className="flex gap-3">
-                  <dt className="w-[3.2rem] shrink-0 text-accent/90">base</dt>
-                  <dd className="text-white/70">kerala, india</dd>
-                </div>
-                <div className="flex gap-3">
-                  <dt className="w-[3.2rem] shrink-0 text-accent/90">study</dt>
-                  <dd className="text-white/70">b.tech cse</dd>
-                </div>
-                <div className="flex gap-3">
-                  <dt className="w-[3.2rem] shrink-0 text-accent/90">led</dt>
-                  <dd className="text-white/70">six @ nasa space apps</dd>
-                </div>
-                <div className="flex gap-3">
-                  <dt className="w-[3.2rem] shrink-0 text-accent/90">stack</dt>
-                  <dd className="text-white/70">py / ts / rust / qml</dd>
-                </div>
-              </dl>
-
-              <p className="mt-auto border-t border-white/15 pt-2 text-[10px] tracking-[0.12em] text-white/50">
-                six projects, no filler
-              </p>
-            </div>
+            <Image
+              src="/about-portrait.webp"
+              alt="Anson Boby, in flat editorial illustration"
+              width={1200}
+              height={1490}
+              sizes="340px"
+              className="aspect-[4/5] w-full bg-paper object-cover object-top"
+            />
             <figcaption className="flex items-center justify-between gap-3 pt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-dim">
               <span>03 — profile</span>
               <span>Kerala, 2026</span>
@@ -476,6 +440,27 @@ export default function Home() {
                 has to be on a phone.
               </p>
             </div>
+            <dl className="mt-8 grid max-w-[56ch] gap-x-8 gap-y-2 border-t-2 border-ink/15 pt-4 font-mono text-[11px] leading-relaxed sm:grid-cols-2">
+              <div className="flex gap-3">
+                <dt className="w-[3.2rem] shrink-0 text-accent">base</dt>
+                <dd className="text-dim">kerala, india</dd>
+              </div>
+              <div className="flex gap-3">
+                <dt className="w-[3.2rem] shrink-0 text-accent">study</dt>
+                <dd className="text-dim">b.tech cse</dd>
+              </div>
+              <div className="flex gap-3">
+                <dt className="w-[3.2rem] shrink-0 text-accent">led</dt>
+                <dd className="text-dim">six @ nasa space apps</dd>
+              </div>
+              <div className="flex gap-3">
+                <dt className="w-[3.2rem] shrink-0 text-accent">stack</dt>
+                <dd className="text-dim">py / ts / rust / qml</dd>
+              </div>
+            </dl>
+            <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-dim/70">
+              six projects, no filler
+            </p>
           </div>
         </div>
       </section>
