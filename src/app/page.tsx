@@ -461,8 +461,9 @@ export default function Home() {
             </p>
             <div className="mt-6 grid max-w-[56ch] gap-5 text-base leading-relaxed text-dim">
               <p>
-                I&apos;m finishing a B.Tech in Computer Science at CE Kallooppara,
-                Kerala. Most of what I build starts with a data source that
+                I&apos;m in my first year of a B.Tech in Computer Science at CE
+                Kallooppara, Kerala, where I coordinate TinkerHub for the
+                first-years. Most of what I build starts with a data source that
                 doesn&apos;t want to cooperate — sixty years of NASA combustion
                 papers that don&apos;t state their oxygen levels, a smartwatch SDK
                 with no documentation, an embedded controller that reports a fan
