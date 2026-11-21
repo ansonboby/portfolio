@@ -64,7 +64,7 @@ function Card({
     <article
       data-fx="card"
       data-fx-delay={index * 90}
-      className={`group relative flex flex-col border-2 border-ink bg-white shadow-[6px_7px_0_var(--sk-soft)] transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[9px_11px_0_var(--sk-pri)] ${
+      className={`group relative flex flex-col border-2 border-ink bg-white shadow-[6px_7px_0_var(--sk-soft)] transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[9px_11px_0_var(--sk-pri)] :focus-visible:outline-2 :focus-visible:outline-offset-4 :focus-visible:outline-ink sm:min-h-[560] ${
         feature ? "sm:col-span-2 lg:grid lg:grid-cols-2" : ""
       }`}
     >
