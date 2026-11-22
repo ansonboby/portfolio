@@ -242,7 +242,7 @@ export default function Home() {
 
       {/* No overflow-hidden anywhere near this: the button's burst is drawn inside
           the element and a clipping parent would cut it off. */}
-      <section className="relative grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+      <section className="relative grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.4fr_1fr] lg:items-start">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
@@ -266,7 +266,7 @@ export default function Home() {
 
           <h1
             data-fx="hero"
-            className="text-[11vw] font-black leading-[0.86] tracking-[-0.03em] sm:text-5xl lg:text-[4.4rem]"
+            className="text-[clamp(2.4rem,7vw,4.4rem)] font-black leading-[0.86] tracking-[-0.03em]"
           >
             <span className="mline">
               <span>I build things</span>
@@ -403,7 +403,7 @@ export default function Home() {
 
       <section id="about" className="scroll-mt-8 border-t-2 border-ink py-14">
         <SectionHead kicker="03 — about" title="Author's note" />
-        <p className="mb-10 max-w-[26ch] text-2xl font-medium leading-snug text-balance text-ink sm:text-3xl lg:max-w-none lg:text-[42px] lg:font-extrabold lg:leading-[1.14]">
+        <p className="mb-10 text-2xl text-ink sm:max-w-[34ch] sm:text-3xl lg:max-w-[46ch] lg:text-4xl lg:leading-[1.14]">
           I&apos;d rather ship the version that shows its 80% than the one that
           claims to be right.
         </p>
@@ -415,10 +415,10 @@ export default function Home() {
               width={1200}
               height={1490}
               sizes="340px"
-              className="aspect-[4/5] w-full bg-paper object-cover object-top"
+              className="aspect-[4/5] w-full bg-white object-cover object-top"
             />
             <figcaption className="flex items-center justify-between gap-3 pt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-dim">
-              <span>03 — profile</span>
+              <span>portrait — 2026</span>
               <span>Kerala, 2026</span>
             </figcaption>
           </figure>
@@ -432,16 +432,15 @@ export default function Home() {
                 answer hold up anyway.
               </p>
               <p>
-                At NASA Space Apps 2026 I led six people to PYRO-0G, a
-                fire-safety cockpit over microgravity combustion data, where 80%
-                of 25 records are dual-model verified and the rest are flagged
-                rather than hidden. twila runs a 421M router that decides how
+                At NASA Space Apps 2026 I led six people to <strong className="font-semibold">PYRO-0G</strong>, a
+                fire-safety cockpit over microgravity combustion data, where 20 of 25 records are dual-model verified and the rest are flagged
+                rather than hidden. <strong className="font-semibold">twila</strong> runs a 421M router that decides how
                 hard an 8.8B model reasons, on a 15 GB laptop with no GPU.
               </p>
             </div>
             <p className="mt-8 flex items-center gap-2 border-t-2 border-ink/15 pt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-dim lg:mt-auto">
               <span aria-hidden className="inline-block h-1.5 w-1.5 shrink-0 bg-accent" />
-              First year. 26 public repos.
+              First year. 26 public repos. Open to internships.
             </p>
           </div>
         </div>

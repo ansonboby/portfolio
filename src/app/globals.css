@@ -63,11 +63,8 @@ sakuga-button::part(button) {
 
 /* Scroll reveal: elements start displaced, then snap in on the spring-ish curve. */
 [data-fx] {
-  opacity: 0;
   transform: translateY(22px) scale(0.985);
-  transition:
-    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.62s cubic-bezier(0.22, 1.35, 0.36, 1);
+  transition: transform 0.62s cubic-bezier(0.22, 1.35, 0.36, 1);
 }
 
 [data-fx].is-in {
