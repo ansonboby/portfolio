@@ -8,8 +8,6 @@ import ScrollProgress from "@/components/ScrollProgress";
 import ToastHost from "@/components/ToastHost";
 import { alsoBuilt, links, projects, stack, type Project } from "@/lib/projects";
 
-const featured = projects.filter((project) => project.feature);
-
 function Tag({ children }: { children: React.ReactNode }) {
   return (
     <span className="border border-ink/25 px-2 py-0.5 text-[11px] font-medium uppercase tracking-wider text-dim">
@@ -52,35 +50,21 @@ function SectionHead({
 function Card({
   project,
   index,
-  feature = false,
-  flip = false,
 }: {
   project: Project;
   index: number;
-  feature?: boolean;
-  flip?: boolean;
 }) {
   return (
     <article
       data-fx="card"
       data-fx-delay={index * 90}
-      className={`group relative flex flex-col border-2 border-ink bg-white shadow-[6px_7px_0_var(--sk-soft)] transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[9px_11px_0_var(--sk-pri)] :focus-visible:outline-2 :focus-visible:outline-offset-4 :focus-visible:outline-ink sm:min-h-[560] ${
-        feature ? "sm:col-span-2 lg:grid lg:grid-cols-2" : ""
-      }`}
+      className="group relative flex flex-col border-2 border-ink bg-white shadow-[6px_7px_0_var(--sk-soft)] transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[9px_11px_0_var(--sk-pri)]"
     >
       <span className="absolute -top-3 -left-1 z-10 bg-ink px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white transition-colors duration-200 group-hover:bg-accent group-hover:text-ink">
         {String(index + 1).padStart(2, "0")}
       </span>
 
-      <div
-        className={`relative aspect-[16/10] overflow-hidden border-b-2 border-ink bg-[#f4f2ff] ${
-          feature
-            ? `lg:aspect-auto lg:h-full lg:border-b-0 ${
-                flip ? "lg:order-2 lg:border-l-2" : "lg:border-r-2"
-              }`
-            : ""
-        }`}
-      >
+      <div className="relative aspect-[16/10] overflow-hidden border-b-2 border-ink bg-[#f4f2ff]">
         {project.image && project.contain && (
           <Image
             src={project.image}
@@ -100,17 +84,11 @@ function Card({
             className={
               project.contain
                 ? "object-contain object-center p-4"
-                : `object-cover transition-transform duration-500 group-hover:scale-[1.03] ${
-                    feature ? "object-center" : "object-top"
-                  }`
+                : "object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
             }
           />
         ) : project.plate ? (
-          <div
-            className={`plate-dark relative flex h-full flex-col font-mono text-white ${
-              feature ? "plate-feature p-4 lg:p-6" : "p-4"
-            }`}
-          >
+          <div className="plate-dark relative flex h-full flex-col p-4 font-mono text-white">
             <div className="flex items-center gap-2 border-b border-white/15 pb-2.5">
               <span className="flex gap-1">
                 <i className="h-1.5 w-1.5 rounded-full bg-accent/80" />
@@ -123,19 +101,11 @@ function Card({
             </div>
 
             <span className="mt-auto mb-2 block h-[3px] w-7 bg-accent" />
-            <p
-              className={`font-bold leading-tight tracking-tight ${
-                feature ? "plate-hero" : "text-[clamp(1.5rem,4.6vw,2.1rem)]"
-              }`}
-            >
+            <p className="text-[clamp(1.5rem,4.6vw,2.1rem)] font-bold leading-tight tracking-tight">
               {project.plate.hero}
             </p>
 
-            <dl
-              className={`mt-3 mb-auto flex flex-col gap-1 leading-relaxed ${
-                feature ? "plate-rows" : "text-[11px]"
-              }`}
-            >
+            <dl className="mt-3 mb-auto flex flex-col gap-1 text-[11px] leading-relaxed">
               {project.plate.rows.map(([k, v]) => (
                 <div key={k} className="flex gap-3">
                   <dt className="w-[3.6rem] shrink-0 text-accent/90">{k}</dt>
@@ -168,13 +138,9 @@ function Card({
         )}
       </div>
 
-      <div
-        className={`flex flex-1 flex-col gap-3 p-5 ${
-          feature ? `lg:justify-center lg:gap-4 lg:p-8 ${flip ? "lg:order-1" : ""}` : ""
-        }`}
-      >
+      <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-baseline justify-between gap-3">
-          <h3 className={`text-lg font-bold tracking-tight ${feature ? "lg:text-2xl" : ""}`}>
+          <h3 className="text-lg font-bold tracking-tight">
             {project.name}
           </h3>
           <div className="flex shrink-0 gap-3 text-[11px] font-semibold uppercase tracking-wider">
@@ -199,7 +165,7 @@ function Card({
           </div>
         </div>
 
-        <p className={`font-semibold leading-snug ${feature ? "lg:text-xl" : ""}`}>
+        <p className="font-semibold leading-snug">
           {project.pitch}
         </p>
         <p className="text-sm leading-relaxed text-dim">{project.detail}</p>
@@ -372,8 +338,6 @@ export default function Home() {
               key={project.name}
               project={project}
               index={i}
-              feature={project.feature}
-              flip={project.feature && featured.indexOf(project) % 2 === 1}
             />
           ))}
         </div>
