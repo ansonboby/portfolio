@@ -38,6 +38,16 @@ export default function SakugaFx() {
         return;
       }
 
+      if (kind === "cta") {
+        const cx = p.x + p.w * 0.5;
+        const cy = p.y + p.h * 0.5;
+        api.slash(p.x - 12, cy, { len: 118, ang: -0.42, thick: 11, life: 0.5 });
+        api.burst(cx, cy, { r: 74, spikes: 13, life: 0.42 });
+        api.shards(cx, cy, { n: 7, speed: 190, size: 6, life: 0.8 });
+        api.ticks(p.x + p.w + 8, cy, { n: 4, r: 12, dir: 0, life: 0.5 });
+        return;
+      }
+
       if (kind === "card") {
         api.slash(p.x + 30, p.y + 14, { len: 92, ang: -0.72, thick: 13, life: 0.44 });
         api.ticks(p.x + 30, p.y + 14, { n: 3, r: 17, dir: -0.95 });

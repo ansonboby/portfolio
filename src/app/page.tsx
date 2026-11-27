@@ -262,7 +262,8 @@ export default function Home() {
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
               href="#work"
-              className="group relative border-2 border-ink bg-ink px-5 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-[4px_5px_0_var(--sk-soft)] transition-transform hover:-translate-y-0.5 hover:shadow-[5px_7px_0_var(--sk-pri)]"
+              data-fx="cta"
+              className="work-cta group relative border-2 border-ink bg-ink px-5 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-[4px_5px_0_var(--sk-soft)] transition-transform hover:-translate-y-0.5 hover:shadow-[5px_7px_0_var(--sk-pri)]"
             >
               See the work
             </a>
@@ -431,7 +432,7 @@ export default function Home() {
           <div className="flex flex-col items-start gap-7 lg:pb-1">
             <CopyEmail email={links.email} />
             <ul className="flex flex-wrap gap-x-7 gap-y-2 text-sm font-semibold uppercase tracking-wider">
-              <li>
+              <li data-fx="none" style={{ transitionDelay: "0ms" }}>
                 <a
                   href={links.github}
                   target="_blank"
@@ -441,7 +442,7 @@ export default function Home() {
                   GitHub
                 </a>
               </li>
-              <li>
+              <li data-fx="none" style={{ transitionDelay: "90ms" }}>
                 <a
                   href={links.linkedin}
                   target="_blank"
@@ -451,7 +452,7 @@ export default function Home() {
                   LinkedIn
                 </a>
               </li>
-              <li>
+              <li data-fx="none" style={{ transitionDelay: "180ms" }}>
                 <a
                   href={links.x}
                   target="_blank"
@@ -461,7 +462,7 @@ export default function Home() {
                   X
                 </a>
               </li>
-              <li>
+              <li data-fx="none" style={{ transitionDelay: "270ms" }}>
                 <a
                   href="/anson-boby-resume.pdf"
                   target="_blank"
