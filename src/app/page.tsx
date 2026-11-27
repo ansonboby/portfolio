@@ -236,10 +236,10 @@ export default function Home() {
           >
             <span className="mline">
               <span>I build things</span>
-            </span>
+            </span>{" "}
             <span className="mline">
               <span>that have to be</span>
-            </span>
+            </span>{" "}
             <span className="mline">
               <span>
                 <span className="relative inline-block">
