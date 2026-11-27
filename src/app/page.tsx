@@ -389,17 +389,14 @@ export default function Home() {
           <div className="flex flex-col">
             <div className="grid max-w-[56ch] gap-5 text-base leading-relaxed text-dim">
               <p>
-                I&apos;m Anson, in my first year of a B.Tech in Computer Science
-                at CE Kallooppara in Kerala, and first-year coordinator of the
-                TinkerHub chapter there. Most of what I build starts with a
-                source that won&apos;t cooperate, and my job is to make the
-                answer hold up anyway.
+                I&apos;m Anson, a first-year B.Tech CSE student at CE Kallooppara and
+                first-year coordinator of TinkerHub there. I build for inputs that fight
+                back: a dataset with gaps, a device with no internet, firmware that lies
+                about its own fan speed.
               </p>
               <p>
-                At NASA Space Apps 2026 I led six people to <strong className="font-semibold">PYRO-0G</strong>, a
-                fire-safety cockpit over microgravity combustion data, where 20 of 25 records are dual-model verified and the rest are flagged
-                rather than hidden. <strong className="font-semibold">twila</strong> runs a 421M router that decides how
-                hard an 8.8B model reasons, on a 15 GB laptop with no GPU.
+                At NASA Space Apps 2026 I led a six-person team to <strong className="font-semibold">PYRO-0G</strong>, a
+                fire-safety cockpit over microgravity combustion data — 20 of 25 records dual-model verified, the rest flagged instead of hidden. <strong className="font-semibold">twila</strong> uses a 421M router to decide how hard an 8.8B model reasons: 2k tokens for &quot;what&apos;s 2+2&quot;, 16k for an AIME problem. No GPU, 15 GB of RAM.
               </p>
             </div>
             <p className="mt-8 flex items-center gap-2 border-t-2 border-ink/15 pt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-dim lg:mt-auto">
