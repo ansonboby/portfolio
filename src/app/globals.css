@@ -72,18 +72,6 @@ sakuga-button::part(button) {
   transform: none;
 }
 
-/* Hero CTA: a short manga jolt on hover, on top of the one-shot impact on scroll-in. */
-.work-cta:hover {
-  animation: cta-jolt 0.42s cubic-bezier(0.2, 1.4, 0.4, 1);
-}
-
-@keyframes cta-jolt {
-  0% { transform: translate(0, 0) skewX(0); }
-  28% { transform: translate(-3px, -5px) skewX(-11deg); }
-  58% { transform: translate(2px, 2px) skewX(5deg); }
-  100% { transform: translate(0, -2px) skewX(0); }
-}
-
 /* Terminal plates for projects with no screenshot. */
 .plate-dark {
   background-color: #141132;
@@ -405,10 +393,6 @@ h1[data-fx] .mline:nth-child(3) > span {
     opacity: 1;
     transform: none;
     transition: none;
-  }
-
-  .work-cta:hover {
-    animation: none;
   }
 
   .mline > span {

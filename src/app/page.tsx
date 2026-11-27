@@ -262,8 +262,7 @@ export default function Home() {
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
               href="#work"
-              data-fx="cta"
-              className="work-cta group relative border-2 border-ink bg-ink px-5 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-[4px_5px_0_var(--sk-soft)] transition-transform hover:-translate-y-0.5 hover:shadow-[5px_7px_0_var(--sk-pri)]"
+              className="group relative border-2 border-ink bg-ink px-5 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-[4px_5px_0_var(--sk-soft)] transition-transform hover:-translate-y-0.5 hover:shadow-[5px_7px_0_var(--sk-pri)]"
             >
               See the work
             </a>
