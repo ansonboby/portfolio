@@ -4,7 +4,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: "https://ansonboby.is-a.dev",
-      lastModified: new Date(),
+      // Fixed, not new Date() — a lastmod that changes every request is ignored by crawlers.
+      lastModified: "2026-11-27",
       changeFrequency: "monthly",
       priority: 1,
     },
