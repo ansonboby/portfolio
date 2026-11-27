@@ -461,6 +461,16 @@ export default function Home() {
                   X
                 </a>
               </li>
+              <li>
+                <a
+                  href="/anson-boby-resume.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-accent"
+                >
+                  Résumé
+                </a>
+              </li>
             </ul>
           </div>
         </div>
