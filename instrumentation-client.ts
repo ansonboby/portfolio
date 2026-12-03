@@ -7,6 +7,8 @@ if (token && host) {
   posthog.init(token, {
     api_host: host,
     defaults: "2026-08-30",
+    // Newer defaults only capture on history change; this is a single-page site.
+    capture_pageview: true,
     capture_exceptions: true,
     debug: process.env.NODE_ENV === "development",
   });
