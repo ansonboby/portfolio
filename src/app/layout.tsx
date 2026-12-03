@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
-import ConsentBanner from "@/components/ConsentBanner";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -67,7 +66,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
         {children}
-        <ConsentBanner />
         {/* The first script sets window.SakugaFX; the second reuses it — one canvas, one loop. */}
         <Script src="/sakuga-vfx/button.js" strategy="afterInteractive" />
         <Script src="/sakuga-vfx/toast.js" strategy="afterInteractive" />
