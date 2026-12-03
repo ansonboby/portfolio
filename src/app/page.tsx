@@ -6,6 +6,7 @@ import Marquee from "@/components/Marquee";
 import SakugaFx from "@/components/SakugaFx";
 import ScrollProgress from "@/components/ScrollProgress";
 import ToastHost from "@/components/ToastHost";
+import TrackedLink from "@/components/TrackedLink";
 import { alsoBuilt, links, projects, stack, type Project } from "@/lib/projects";
 
 function Tag({ children }: { children: React.ReactNode }) {
@@ -145,23 +146,35 @@ function Card({
           </h3>
           <div className="flex shrink-0 gap-3 text-[11px] font-semibold uppercase tracking-wider">
             {project.live && (
-              <a
+              <TrackedLink
                 href={project.live}
                 target="_blank"
                 rel="noreferrer"
+                analyticsEvent="outbound_link_followed"
+                properties={{
+                  destination_type: "project_live",
+                  project: project.name,
+                  placement: "project_card",
+                }}
                 className="text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
               >
                 Live
-              </a>
+              </TrackedLink>
             )}
-            <a
+            <TrackedLink
               href={project.repo}
               target="_blank"
               rel="noreferrer"
+              analyticsEvent="outbound_link_followed"
+              properties={{
+                destination_type: "project_repository",
+                project: project.name,
+                placement: "project_card",
+              }}
               className="text-dim underline decoration-1 underline-offset-4 hover:text-ink"
             >
               Code
-            </a>
+            </TrackedLink>
           </div>
         </div>
 
@@ -287,30 +300,36 @@ export default function Home() {
             ))}
           </ul>
           <div className="mt-2 flex gap-4 font-mono text-[11px] uppercase tracking-wider">
-            <a
+            <TrackedLink
               href={links.github}
               target="_blank"
               rel="noreferrer"
+              analyticsEvent="outbound_link_followed"
+              properties={{ destination_type: "github", placement: "hero" }}
               className="underline decoration-ink/25 underline-offset-4 hover:decoration-accent hover:decoration-2"
             >
               GitHub
-            </a>
-            <a
+            </TrackedLink>
+            <TrackedLink
               href={links.linkedin}
               target="_blank"
               rel="noreferrer"
+              analyticsEvent="outbound_link_followed"
+              properties={{ destination_type: "linkedin", placement: "hero" }}
               className="underline decoration-ink/25 underline-offset-4 hover:decoration-accent hover:decoration-2"
             >
               LinkedIn
-            </a>
-            <a
+            </TrackedLink>
+            <TrackedLink
               href={links.x}
               target="_blank"
               rel="noreferrer"
+              analyticsEvent="outbound_link_followed"
+              properties={{ destination_type: "x", placement: "hero" }}
               className="underline decoration-ink/25 underline-offset-4 hover:decoration-accent hover:decoration-2"
             >
               X
-            </a>
+            </TrackedLink>
           </div>
         </aside>
       </section>
@@ -351,14 +370,20 @@ export default function Home() {
               key={item.name}
               className="flex items-baseline gap-2 text-sm leading-relaxed"
             >
-              <a
+              <TrackedLink
                 href={item.repo}
                 target="_blank"
                 rel="noreferrer"
+                analyticsEvent="outbound_link_followed"
+                properties={{
+                  destination_type: "project_repository",
+                  project: item.name,
+                  placement: "also_built",
+                }}
                 className="shrink-0 font-semibold underline decoration-transparent decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
               >
                 {item.name}
-              </a>
+              </TrackedLink>
               <span className="text-dim">— {item.note}</span>
             </li>
           ))}
@@ -418,55 +443,65 @@ export default function Home() {
               Open to internships, freelance, and anything where the problem is
               harder than the framework.
             </p>
-            <a
+            <TrackedLink
               href={`mailto:${links.email}`}
+              analyticsEvent="contact_email_opened"
+              properties={{ placement: "contact_section" }}
               className="mt-6 inline-block break-all font-mono text-lg font-bold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent sm:text-xl"
             >
               {links.email}
-            </a>
+            </TrackedLink>
           </div>
           <div className="flex flex-col items-start gap-7 lg:pb-1">
             <CopyEmail email={links.email} />
             <ul className="flex flex-wrap gap-x-7 gap-y-2 text-sm font-semibold uppercase tracking-wider">
               <li data-fx="none" style={{ transitionDelay: "0ms" }}>
-                <a
+                <TrackedLink
                   href={links.github}
                   target="_blank"
                   rel="noreferrer"
+                  analyticsEvent="outbound_link_followed"
+                  properties={{ destination_type: "github", placement: "contact" }}
                   className="hover:text-accent"
                 >
                   GitHub
-                </a>
+                </TrackedLink>
               </li>
               <li data-fx="none" style={{ transitionDelay: "90ms" }}>
-                <a
+                <TrackedLink
                   href={links.linkedin}
                   target="_blank"
                   rel="noreferrer"
+                  analyticsEvent="outbound_link_followed"
+                  properties={{ destination_type: "linkedin", placement: "contact" }}
                   className="hover:text-accent"
                 >
                   LinkedIn
-                </a>
+                </TrackedLink>
               </li>
               <li data-fx="none" style={{ transitionDelay: "180ms" }}>
-                <a
+                <TrackedLink
                   href={links.x}
                   target="_blank"
                   rel="noreferrer"
+                  analyticsEvent="outbound_link_followed"
+                  properties={{ destination_type: "x", placement: "contact" }}
                   className="hover:text-accent"
                 >
                   X
-                </a>
+                </TrackedLink>
               </li>
               <li data-fx="none" style={{ transitionDelay: "270ms" }}>
-                <a
+                <TrackedLink
                   href="/anson-boby-resume.pdf"
                   target="_blank"
                   rel="noreferrer"
+                  analyticsEvent="resume_downloaded"
+                  properties={{ placement: "contact" }}
                   className="hover:text-accent"
                 >
                   Résumé
-                </a>
+                </TrackedLink>
               </li>
             </ul>
           </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { Command } from "cmdk";
+import posthog from "posthog-js";
 import { useEffect, useState } from "react";
 import { copyEmail } from "@/lib/copy-email";
 import { links, projects } from "@/lib/projects";
@@ -24,6 +25,15 @@ function filterCommand(value: string, search: string) {
   return terms.every((term) => haystack.includes(term)) ? 1 : 0;
 }
 
+function capture(event: string, properties: Record<string, string>) {
+  if (
+    process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN?.trim() &&
+    process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim()
+  ) {
+    posthog.capture(event, properties);
+  }
+}
+
 /**
  * ⌘K palette. Navigation lives on the trigger, not the palette, so it can sit
  * in the header; the dialog portals itself out of the nav.
@@ -35,7 +45,12 @@ export default function CommandPalette() {
     const onKey = (event: KeyboardEvent) => {
       if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) {
         event.preventDefault();
-        setOpen((value) => !value);
+        setOpen((value) => {
+          if (!value) {
+            capture("command_palette_opened", { trigger: "keyboard" });
+          }
+          return !value;
+        });
       }
     };
     document.addEventListener("keydown", onKey);
@@ -46,7 +61,10 @@ export default function CommandPalette() {
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setOpen(true);
+          capture("command_palette_opened", { trigger: "button" });
+        }}
         aria-label="Jump to a section, project, or link"
         aria-haspopup="dialog"
         aria-expanded={open}
@@ -83,6 +101,7 @@ export default function CommandPalette() {
                 value={`${name} ${target}`}
                 onSelect={() => {
                   setOpen(false);
+                  capture("command_palette_section_selected", { section: name });
                   // Radix restores focus to the trigger (the page top) as the
                   // dialog closes; scroll after that lands, not before.
                   window.setTimeout(() => {
@@ -109,6 +128,10 @@ export default function CommandPalette() {
                 }`}
                 onSelect={() => {
                   setOpen(false);
+                  capture("command_palette_project_opened", {
+                    project: project.name,
+                    destination_type: project.live ? "live" : "repository",
+                  });
                   window.open(
                     project.live ?? project.repo,
                     "_blank",
@@ -135,6 +158,9 @@ export default function CommandPalette() {
                 value={name}
                 onSelect={() => {
                   setOpen(false);
+                  capture("command_palette_external_link_opened", {
+                    destination: name.toLowerCase(),
+                  });
                   window.open(url, "_blank", "noopener");
                 }}
                 className="cmdk-item"
@@ -146,9 +172,11 @@ export default function CommandPalette() {
             ))}
             <Command.Item
               value={`copy email ${links.email}`}
-              onSelect={() => {
+              onSelect={async () => {
                 setOpen(false);
-                void copyEmail(links.email);
+                if (await copyEmail(links.email)) {
+                  capture("email_copied", { placement: "command_palette" });
+                }
               }}
               className="cmdk-item"
             >

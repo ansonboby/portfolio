@@ -1,5 +1,6 @@
 "use client";
 
+import posthog from "posthog-js";
 import { useEffect, useRef } from "react";
 import { copyEmail } from "@/lib/copy-email";
 
@@ -17,6 +18,12 @@ export default function CopyEmail({ email }: { email: string }) {
     async function copy() {
       if (!button) return;
       if (!(await copyEmail(email))) return;
+      if (
+        process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN?.trim() &&
+        process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim()
+      ) {
+        posthog.capture("email_copied", { placement: "portfolio" });
+      }
       button.done(0);
       window.setTimeout(() => button.done(), 2400);
     }
