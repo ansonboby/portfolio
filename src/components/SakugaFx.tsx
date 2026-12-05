@@ -18,7 +18,7 @@ type FXApi = {
 export default function SakugaFx() {
   useEffect(() => {
     let api: FXApi | null = null;
-    let stop = false;
+    let io: IntersectionObserver | null = null;
 
     const fire = (el: Element, kind: string) => {
       if (!api) return;
@@ -53,7 +53,6 @@ export default function SakugaFx() {
 
     // next/script loads the components after hydration, so wait for the core.
     const wait = window.setInterval(() => {
-      if (stop) return;
       const loaded = (window as unknown as { SakugaFX?: FXApi }).SakugaFX;
       if (!loaded) return;
       window.clearInterval(wait);
@@ -66,12 +65,12 @@ export default function SakugaFx() {
       if (!targets.length) return;
 
       const seen = new WeakSet<Element>();
-      const io = new IntersectionObserver(
+      const observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
             if (!entry.isIntersecting || seen.has(entry.target)) continue;
             seen.add(entry.target);
-            io.unobserve(entry.target);
+            observer.unobserve(entry.target);
             const el = entry.target as HTMLElement;
             entry.target.classList.add("is-in");
 
@@ -84,12 +83,13 @@ export default function SakugaFx() {
         { threshold: 0.25, rootMargin: "0px 0px -8% 0px" },
       );
 
-      targets.forEach((el) => io.observe(el));
+      io = observer;
+      targets.forEach((el) => observer.observe(el));
     }
 
     return () => {
-      stop = true;
       window.clearInterval(wait);
+      io?.disconnect();
     };
   }, []);
 

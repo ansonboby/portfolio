@@ -3,6 +3,7 @@ import CopyEmail from "@/components/CopyEmail";
 import CommandPalette from "@/components/CommandPalette";
 import InkCursor from "@/components/InkCursor";
 import Marquee from "@/components/Marquee";
+import ProjectVideo from "@/components/ProjectVideo";
 import SakugaFx from "@/components/SakugaFx";
 import ScrollProgress from "@/components/ScrollProgress";
 import ToastHost from "@/components/ToastHost";
@@ -32,7 +33,7 @@ function SectionHead({
       className="mb-9 flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink pb-3"
     >
       <div className="flex flex-col gap-1.5">
-        <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
+        <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent-text">
           {kicker}
         </span>
         <h2 className="text-3xl font-black tracking-tight sm:text-4xl">
@@ -72,7 +73,7 @@ function Card({
             alt=""
             aria-hidden
             fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 468px, (min-width: 640px) calc(50vw - 44px), calc(100vw - 40px)"
             className="scale-125 object-cover opacity-60 blur-2xl"
           />
         )}
@@ -81,7 +82,7 @@ function Card({
             src={project.image}
             alt={`${project.name} screenshot`}
             fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 468px, (min-width: 640px) calc(50vw - 44px), calc(100vw - 40px)"
             className={
               project.contain
                 ? "object-contain object-center p-4"
@@ -127,13 +128,8 @@ function Card({
           </div>
         )}
         {project.video && (
-          <video
+          <ProjectVideo
             src={project.video}
-            autoPlay
-            muted
-            loop
-            playsInline
-            aria-hidden
             className="loop-video absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
           />
         )}
@@ -156,7 +152,7 @@ function Card({
                   project: project.name,
                   placement: "project_card",
                 }}
-                className="text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
+                className="text-ink underline decoration-accent-text decoration-2 underline-offset-4 hover:text-accent-text"
               >
                 Live
               </TrackedLink>
@@ -280,7 +276,20 @@ export default function Home() {
               See the work
             </a>
             <CopyEmail email={links.email} />
+            <TrackedLink
+              href="/anson-boby-resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              analyticsEvent="resume_downloaded"
+              properties={{ placement: "hero" }}
+              className="border-2 border-ink bg-paper px-5 py-3 text-sm font-bold uppercase tracking-wider text-ink shadow-[4px_5px_0_var(--sk-soft)] transition-transform hover:-translate-y-0.5 hover:shadow-[5px_7px_0_var(--sk-pri)]"
+            >
+              Résumé
+            </TrackedLink>
           </div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-dim">
+            Open to internships and freelance
+          </p>
         </div>
 
         <aside className="flex flex-col gap-4 border-l-2 border-ink/15 pl-5 lg:pl-6">
@@ -306,7 +315,7 @@ export default function Home() {
               rel="noreferrer"
               analyticsEvent="outbound_link_followed"
               properties={{ destination_type: "github", placement: "hero" }}
-              className="underline decoration-ink/25 underline-offset-4 hover:decoration-accent hover:decoration-2"
+              className="underline decoration-ink/25 underline-offset-4 hover:decoration-accent-text hover:decoration-2"
             >
               GitHub
             </TrackedLink>
@@ -316,7 +325,7 @@ export default function Home() {
               rel="noreferrer"
               analyticsEvent="outbound_link_followed"
               properties={{ destination_type: "linkedin", placement: "hero" }}
-              className="underline decoration-ink/25 underline-offset-4 hover:decoration-accent hover:decoration-2"
+              className="underline decoration-ink/25 underline-offset-4 hover:decoration-accent-text hover:decoration-2"
             >
               LinkedIn
             </TrackedLink>
@@ -326,7 +335,7 @@ export default function Home() {
               rel="noreferrer"
               analyticsEvent="outbound_link_followed"
               properties={{ destination_type: "x", placement: "hero" }}
-              className="underline decoration-ink/25 underline-offset-4 hover:decoration-accent hover:decoration-2"
+              className="underline decoration-ink/25 underline-offset-4 hover:decoration-accent-text hover:decoration-2"
             >
               X
             </TrackedLink>
@@ -345,7 +354,7 @@ export default function Home() {
         ]}
       />
 
-      <section id="work" className="scroll-mt-8 py-14">
+      <section id="work" tabIndex={-1} className="scroll-mt-8 py-14">
         <SectionHead
           kicker="01 — selected work"
           title="Six things, no filler"
@@ -380,7 +389,7 @@ export default function Home() {
                   project: item.name,
                   placement: "also_built",
                 }}
-                className="shrink-0 font-semibold underline decoration-transparent decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                className="shrink-0 font-semibold underline decoration-transparent decoration-1 underline-offset-4 transition-colors hover:text-accent-text hover:decoration-accent-text"
               >
                 {item.name}
               </TrackedLink>
@@ -390,7 +399,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section id="about" className="scroll-mt-8 border-t-2 border-ink py-14">
+      <section id="about" tabIndex={-1} className="scroll-mt-8 border-t-2 border-ink py-14">
         <SectionHead kicker="03 — about" title="Author's note" />
         <p className="mb-10 text-2xl text-ink sm:max-w-[34ch] sm:text-3xl lg:max-w-[46ch] lg:text-4xl lg:leading-[1.14]">
           I&apos;d rather ship the version that shows its 80% than the one that
@@ -421,7 +430,7 @@ export default function Home() {
               </p>
               <p>
                 At NASA Space Apps 2026 I led a six-person team to <strong className="font-semibold">PYRO-0G</strong>, a
-                fire-safety cockpit over microgravity combustion data — 20 of 25 records dual-model verified, the rest flagged instead of hidden. <strong className="font-semibold">twila</strong> uses a 421M router to decide how hard an 8.8B model reasons: 2k tokens for &quot;what&apos;s 2+2&quot;, 16k for an AIME problem. No GPU, 15 GB of RAM.
+                fire-safety cockpit over microgravity combustion data — the dual-model pipeline verified 20 of 25 records, the rest flagged instead of hidden. <strong className="font-semibold">twila</strong> uses a 421M router to decide how hard an 8.8B model reasons: 2k tokens for &quot;what&apos;s 2+2&quot;, 16k for an AIME problem. No GPU, 15 GB of RAM.
               </p>
             </div>
             <p className="mt-8 flex items-center gap-2 border-t-2 border-ink/15 pt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-dim lg:mt-auto">
@@ -434,6 +443,7 @@ export default function Home() {
 
       <section
         id="contact"
+        tabIndex={-1}
         className="scroll-mt-8 border-t-2 border-ink py-14 pb-24"
       >
         <SectionHead kicker="04 — contact" title="Say something" />
@@ -447,7 +457,7 @@ export default function Home() {
               href={`mailto:${links.email}`}
               analyticsEvent="contact_email_opened"
               properties={{ placement: "contact_section" }}
-              className="mt-6 inline-block break-all font-mono text-lg font-bold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent sm:text-xl"
+              className="mt-6 inline-block break-all font-mono text-lg font-bold underline decoration-accent-text decoration-2 underline-offset-4 hover:text-accent-text sm:text-xl"
             >
               {links.email}
             </TrackedLink>
@@ -462,7 +472,7 @@ export default function Home() {
                   rel="noreferrer"
                   analyticsEvent="outbound_link_followed"
                   properties={{ destination_type: "github", placement: "contact" }}
-                  className="hover:text-accent"
+                  className="hover:text-accent-text"
                 >
                   GitHub
                 </TrackedLink>
@@ -474,7 +484,7 @@ export default function Home() {
                   rel="noreferrer"
                   analyticsEvent="outbound_link_followed"
                   properties={{ destination_type: "linkedin", placement: "contact" }}
-                  className="hover:text-accent"
+                  className="hover:text-accent-text"
                 >
                   LinkedIn
                 </TrackedLink>
@@ -486,7 +496,7 @@ export default function Home() {
                   rel="noreferrer"
                   analyticsEvent="outbound_link_followed"
                   properties={{ destination_type: "x", placement: "contact" }}
-                  className="hover:text-accent"
+                  className="hover:text-accent-text"
                 >
                   X
                 </TrackedLink>
@@ -498,7 +508,7 @@ export default function Home() {
                   rel="noreferrer"
                   analyticsEvent="resume_downloaded"
                   properties={{ placement: "contact" }}
-                  className="hover:text-accent"
+                  className="hover:text-accent-text"
                 >
                   Résumé
                 </TrackedLink>

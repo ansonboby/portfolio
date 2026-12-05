@@ -21,7 +21,7 @@ export const projects: Project[] = [
     name: "PYRO-0G",
     pitch: "Will this material burn on the way to Mars?",
     detail:
-      "NASA's microgravity combustion data turned into a live fire-safety cockpit: pick a crew atmosphere, pick a material, watch the flame regime change. Every record is dual-model verified — 80% pass, the rest are flagged in red rather than hidden. Built in 48 hours at NASA Space Apps 2026 with a team of six; I led it.",
+      "NASA's microgravity combustion data turned into a live fire-safety cockpit: pick a crew atmosphere, pick a material, watch the flame regime change. All 25 records run through the dual-model pipeline — 20 pass, the other five are flagged in red rather than hidden. Built in 48 hours at NASA Space Apps 2026 with a team of six; I led it.",
     tags: ["NASA PSI", "Python pipeline", "Canvas", "Vanilla JS"],
     image: "/work/pyro-0g.png",
     video: "/work/pyro-0g-loop.mp4",
@@ -33,7 +33,7 @@ export const projects: Project[] = [
     name: "twila",
     pitch: "A 421M model decides how hard the 8.8B model should think.",
     detail:
-      "System 1 routes, System 2 reasons. \"What's 2+2\" gets 2k tokens and no thinking; an AIME problem gets 16k and full reasoning. Runs on a 15 GB laptop with no GPU, logs a receipt for every turn, and ships an eval that compares routed against one-size-fits-all. The 8.8B reasoner is TwIL-8B, which its model card benchmarks at 88–93% of frontier on several reasoning suites.",
+      "System 1 routes, System 2 reasons. \"What's 2+2\" gets 2k tokens and no thinking; an AIME problem gets 16k and full reasoning. Runs on a 15 GB laptop with no GPU, logs a receipt for every turn, and ships an eval that compares routed against one-size-fits-all. The 8.8B reasoner is TwIL-8B; its model card reports 88–93% of frontier on several reasoning suites.",
     tags: ["Python", "llama.cpp", "Routing"],
     repo: "https://github.com/ansonboby/twila",
     feature: true,
@@ -49,7 +49,7 @@ export const projects: Project[] = [
   },
   {
     name: "PlateWise",
-    pitch: "Institutional kitchens overprepare by 30–45%.",
+    pitch: "Institutional kitchens can overprepare by 30–45%.",
     detail:
       "Food-waste intelligence for hostels and canteens. Deterministic ML demand forecasting with recency decay, dual-unit auditing that never mixes kilograms with portions, and a surplus board with food-safety countdowns. 43 tests, no paid API.",
     tags: ["TypeScript", "Forecasting", "Tailwind"],

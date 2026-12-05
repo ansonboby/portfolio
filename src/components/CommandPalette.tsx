@@ -69,7 +69,7 @@ export default function CommandPalette() {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-keyshortcuts="Meta+K Control+K"
-        className="inline-flex items-center gap-1.5 border border-ink/20 px-1.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-dim transition-colors hover:border-ink hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-2"
+        className="inline-flex items-center gap-1.5 border border-ink/20 px-1.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-dim transition-colors hover:border-ink hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text sm:px-2"
       >
         <span className="hidden sm:inline">Jump</span>
         <kbd aria-hidden>⌘K</kbd>
@@ -102,12 +102,13 @@ export default function CommandPalette() {
                 onSelect={() => {
                   setOpen(false);
                   capture("command_palette_section_selected", { section: name });
-                  // Radix restores focus to the trigger (the page top) as the
-                  // dialog closes; scroll after that lands, not before.
+                  // Radix restores focus to the trigger as the dialog closes.
+                  // Move focus to the target before scrolling so the next Tab
+                  // continues from there, not from the page top.
                   window.setTimeout(() => {
-                    document
-                      .querySelector(target)
-                      ?.scrollIntoView({ behavior: "instant" });
+                    const el = document.querySelector<HTMLElement>(target);
+                    el?.focus({ preventScroll: true });
+                    el?.scrollIntoView({ behavior: "instant" });
                   }, 0);
                 }}
                 className="cmdk-item"

@@ -45,9 +45,10 @@ export default function InkCursor() {
 
       const el = e.target as Element | null;
       const hot = el?.closest("a, button, [role='button'], summary");
-      const text = el?.closest("p, h1, h2, h3, li, dt, dd, blockquote");
+      const text = el?.closest("p, h1, h2, h3, li, dt, dd, blockquote, input, textarea");
       ring.classList.toggle("is-hot", Boolean(hot));
       ring.classList.toggle("is-text", Boolean(!hot && text));
+      wake();
     };
 
     const hide = () => {
@@ -56,17 +57,28 @@ export default function InkCursor() {
       ring.style.opacity = "0";
     };
 
+    // The trailing ring only needs frames while it is catching up.
     const tick = () => {
       rx += (mx - rx) * 0.16;
       ry += (my - ry) * 0.16;
       ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
+      if (Math.abs(mx - rx) < 0.5 && Math.abs(my - ry) < 0.5) {
+        rx = mx;
+        ry = my;
+        ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
+        frame = 0;
+        return;
+      }
       frame = requestAnimationFrame(tick);
+    };
+
+    const wake = () => {
+      if (!frame) frame = requestAnimationFrame(tick);
     };
 
     window.addEventListener("pointermove", move, { passive: true });
     window.addEventListener("pointerdown", move, { passive: true });
     document.addEventListener("pointerleave", hide);
-    frame = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(frame);

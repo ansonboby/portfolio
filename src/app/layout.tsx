@@ -65,10 +65,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
+        {/* Arms the scroll reveals before first paint; without JS the class is
+            absent and the page renders fully visible. Disarms if the effects
+            library never lands, so copy is never trapped off-screen. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('fx-armed');setTimeout(function(){if(!window.SakugaFX&&!document.querySelector('[data-fx].is-in'))document.documentElement.classList.remove('fx-armed')},3500)",
+          }}
+        />
         {children}
-        {/* The first script sets window.SakugaFX; the second reuses it — one canvas, one loop. */}
+        {/* button.js defines the VFX core; toast.js carries a duplicate core and
+            is lazy-loaded by ToastHost on first copy. */}
         <Script src="/sakuga-vfx/button.js" strategy="afterInteractive" />
-        <Script src="/sakuga-vfx/toast.js" strategy="afterInteractive" />
       </body>
     </html>
   );

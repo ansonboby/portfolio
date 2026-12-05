@@ -9,6 +9,8 @@
   --sk-pri: #8f8df7;
   --sk-pri-ink: #1d1a4a;
   --sk-acc: #ff5fa8;
+  /* Darker accent for text/focus on paper — #ff5fa8 only passes on dark panels. */
+  --sk-acc-text: #cc3278;
 
   /* Square the library's pill and match the page's button type. */
   --sk-r: 3px;
@@ -24,6 +26,7 @@
   --color-dim: var(--sk-dim);
   --color-soft: var(--sk-soft);
   --color-accent: var(--sk-acc);
+  --color-accent-text: var(--sk-acc-text);
   --color-pri: var(--sk-pri);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -42,7 +45,7 @@ body {
 
 /* The library ships focus styles inside shadow DOM only; keep the host visible too. */
 sakuga-button:focus-visible {
-  outline: 2.5px solid var(--sk-acc);
+  outline: 2.5px solid var(--sk-acc-text);
   outline-offset: 6px;
   border-radius: 6px;
 }
@@ -61,13 +64,14 @@ sakuga-button::part(button) {
   background-size: 12px 12px;
 }
 
-/* Scroll reveal: elements start displaced, then snap in on the spring-ish curve. */
-[data-fx] {
+/* Scroll reveal: html.fx-armed is set by an inline script before first paint, so
+   without JS the page renders in place — nothing displaced, nothing hidden. */
+html.fx-armed [data-fx] {
   transform: translateY(22px) scale(0.985);
   transition: transform 0.62s cubic-bezier(0.22, 1.35, 0.36, 1);
 }
 
-[data-fx].is-in {
+html.fx-armed [data-fx].is-in {
   opacity: 1;
   transform: none;
 }
@@ -101,7 +105,7 @@ sakuga-button::part(button) {
 
 /* Headline arrives as three clipped lines instead of a fade. The h1 keeps the
    Sakuga trigger but hands its own reveal to the lines. */
-h1[data-fx] {
+html.fx-armed h1[data-fx] {
   opacity: 1;
   transform: none;
   transition: none;
@@ -117,21 +121,24 @@ h1[data-fx] {
 
 .mline > span {
   display: block;
+}
+
+html.fx-armed .mline > span {
   transform: translateY(118%);
   transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-h1[data-fx].is-in .mline > span {
+html.fx-armed h1[data-fx].is-in .mline > span {
   transform: none;
 }
 
-h1[data-fx] .mline:nth-child(1) > span {
+html.fx-armed h1[data-fx] .mline:nth-child(1) > span {
   transition-delay: 40ms;
 }
-h1[data-fx] .mline:nth-child(2) > span {
+html.fx-armed h1[data-fx] .mline:nth-child(2) > span {
   transition-delay: 130ms;
 }
-h1[data-fx] .mline:nth-child(3) > span {
+html.fx-armed h1[data-fx] .mline:nth-child(3) > span {
   transition-delay: 220ms;
 }
 
@@ -155,7 +162,8 @@ h1[data-fx] .mline:nth-child(3) > span {
   animation-direction: reverse;
 }
 
-.marquee:hover {
+.marquee:hover,
+.marquee-paused {
   animation-play-state: paused;
 }
 
@@ -293,7 +301,7 @@ h1[data-fx] .mline:nth-child(3) > span {
 
 .cmdk-list [cmdk-group-heading] {
   padding: 12px 10px 5px;
-  color: var(--sk-acc);
+  color: var(--sk-acc-text);
   font: 500 10px/1 var(--font-geist-mono), monospace;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -389,13 +397,13 @@ h1[data-fx] .mline:nth-child(3) > span {
     scroll-behavior: auto;
   }
 
-  [data-fx] {
+  html.fx-armed [data-fx] {
     opacity: 1;
     transform: none;
     transition: none;
   }
 
-  .mline > span {
+  html.fx-armed .mline > span {
     transform: none;
     transition: none;
   }
