@@ -58,6 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
@@ -71,7 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "document.documentElement.classList.add('fx-armed');setTimeout(function(){if(!window.SakugaFX&&!document.querySelector('[data-fx].is-in'))document.documentElement.classList.remove('fx-armed')},3500)",
+              "document.documentElement.classList.add('fx-armed');setTimeout(function(){document.documentElement.classList.remove('fx-armed')},1800)",
           }}
         />
         {children}

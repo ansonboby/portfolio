@@ -191,7 +191,7 @@ function Card({
 
 export default function Home() {
   return (
-    <main className="grain mx-auto w-full max-w-5xl px-5 sm:px-8">
+    <main className="grain mx-auto w-full max-w-5xl px-4 sm:px-8">
       <a
         href="#work"
         className="sr-only focus:not-sr-only focus:absolute focus:left-5 focus:top-4 focus:z-50 focus:border-2 focus:border-ink focus:bg-paper focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-wider"
@@ -203,11 +203,11 @@ export default function Home() {
       <ScrollProgress />
       <ToastHost />
 
-      <header className="relative z-[2] flex flex-wrap items-center justify-between gap-4 border-b-2 border-ink py-5">
+      <header className="relative z-[2] flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b-2 border-ink py-4 sm:py-5">
         <span className="font-mono text-[15px] font-bold tracking-tight">
           Anson Boby
         </span>
-        <nav className="flex items-center gap-3 text-[13px] font-medium uppercase tracking-wider text-dim sm:gap-5">
+        <nav className="flex w-full items-center justify-between gap-2 text-[12px] font-medium uppercase tracking-wider text-dim sm:w-auto sm:justify-start sm:gap-5 sm:text-[13px]">
           <a
             href="#work"
             className="py-1 underline-offset-4 hover:text-ink hover:underline hover:decoration-accent-text hover:decoration-2"
@@ -283,7 +283,7 @@ export default function Home() {
             internet, firmware that lies about its own fan speed.
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-2 [&>a]:min-h-12 [&>a]:px-4 sm:[&>a]:px-6">
             <a
               href="#work"
               className="group relative border-2 border-ink bg-ink px-6 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-[5px_6px_0_var(--sk-soft)] transition-transform hover:-translate-y-0.5 hover:shadow-[7px_9px_0_var(--sk-pri)]"
