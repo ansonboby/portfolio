@@ -27,9 +27,9 @@ export default function SakugaFx() {
       if (kind === "hero") {
         const cx = p.x + p.w * 0.42;
         const cy = p.y + p.h * 0.5;
-        api.burst(cx, cy, { r: Math.min(170, p.w * 0.42), spikes: 15, life: 0.46 });
-        api.shards(cx, cy, { n: 10, speed: 250, size: 7, life: 0.95 });
-        api.lines(cx, cy, { n: 10, dir: Math.PI, len: 90, spread: 74, life: 0.42 });
+        api.burst(cx, cy, { r: Math.min(150, p.w * 0.42), spikes: 13, life: 0.46 });
+        api.shards(cx, cy, { n: 8, speed: 220, size: 6, life: 0.85 });
+        api.lines(cx, cy, { n: 8, dir: Math.PI, len: 80, spread: 66, life: 0.42 });
         api.sfx("don", p.x + p.w * 0.72, p.y + p.h * 0.06, {
           size: 132,
           rot: -0.1,
@@ -38,16 +38,9 @@ export default function SakugaFx() {
         return;
       }
 
-      if (kind === "card") {
-        api.slash(p.x + 30, p.y + 14, { len: 92, ang: -0.72, thick: 13, life: 0.44 });
-        api.ticks(p.x + 30, p.y + 14, { n: 3, r: 17, dir: -0.95 });
-        api.shards(p.x + 30, p.y + 14, { n: 5, speed: 150, size: 4, life: 0.7 });
-        return;
-      }
-
       if (kind === "head") {
-        api.slash(p.x + p.w, p.y + p.h * 0.55, { len: 78, ang: 2.5, thick: 11, life: 0.4 });
-        api.kira(p.x + p.w + 6, p.y + p.h * 0.55, { r: 8, life: 0.7 });
+        api.slash(p.x + p.w, p.y + p.h * 0.55, { len: 64, ang: 2.5, thick: 8, life: 0.4 });
+        api.kira(p.x + p.w + 6, p.y + p.h * 0.55, { r: 6, life: 0.7 });
       }
     };
 

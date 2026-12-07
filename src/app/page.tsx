@@ -12,7 +12,7 @@ import { alsoBuilt, links, projects, stack, type Project } from "@/lib/projects"
 
 function Tag({ children }: { children: React.ReactNode }) {
   return (
-    <span className="border border-ink/25 px-2 py-0.5 text-[11px] font-medium uppercase tracking-wider text-dim">
+    <span className="border border-ink/25 px-2.5 py-1 text-xs font-medium uppercase tracking-wide text-dim">
       {children}
     </span>
   );
@@ -30,10 +30,10 @@ function SectionHead({
   return (
     <div
       data-fx="head"
-      className="mb-9 flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink pb-3"
+      className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink pb-4 sm:mb-12"
     >
       <div className="flex flex-col gap-1.5">
-        <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent-text">
+        <span className="font-mono text-xs uppercase tracking-[0.16em] text-accent-text">
           {kicker}
         </span>
         <h2 className="text-3xl font-black tracking-tight sm:text-4xl">
@@ -41,7 +41,7 @@ function SectionHead({
         </h2>
       </div>
       {aside && (
-        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-dim">
+        <span className="font-mono text-xs uppercase tracking-[0.12em] text-dim">
           {aside}
         </span>
       )}
@@ -60,9 +60,9 @@ function Card({
     <article
       data-fx="card"
       data-fx-delay={index * 90}
-      className="group relative flex flex-col border-2 border-ink bg-white shadow-[6px_7px_0_var(--sk-soft)] transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[9px_11px_0_var(--sk-pri)]"
+      className="group relative flex flex-col border-2 border-ink bg-white shadow-[5px_6px_0_var(--sk-soft)] transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[8px_10px_0_var(--sk-pri)]"
     >
-      <span className="absolute -top-3 -left-1 z-10 bg-ink px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white transition-colors duration-200 group-hover:bg-accent group-hover:text-ink">
+      <span className="absolute -top-3 -left-1 z-10 bg-ink px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-white transition-colors duration-200 group-hover:bg-accent group-hover:text-ink">
         {String(index + 1).padStart(2, "0")}
       </span>
 
@@ -97,7 +97,7 @@ function Card({
                 <i className="h-1.5 w-1.5 rounded-full bg-white/20" />
                 <i className="h-1.5 w-1.5 rounded-full bg-white/20" />
               </span>
-              <span className="text-[10px] tracking-[0.18em] text-white/55">
+              <span className="text-[11px] tracking-[0.12em] text-white/60">
                 ~/{project.plate.path}
               </span>
             </div>
@@ -107,16 +107,16 @@ function Card({
               {project.plate.hero}
             </p>
 
-            <dl className="mt-3 mb-auto flex flex-col gap-1 text-[11px] leading-relaxed">
+            <dl className="mt-3 mb-auto flex flex-col gap-1.5 text-xs leading-relaxed">
               {project.plate.rows.map(([k, v]) => (
                 <div key={k} className="flex gap-3">
-                  <dt className="w-[3.6rem] shrink-0 text-accent/90">{k}</dt>
+                  <dt className="w-[4rem] shrink-0 text-accent/90">{k}</dt>
                   <dd className="text-white/70">{v}</dd>
                 </div>
               ))}
             </dl>
 
-            <p className="border-t border-white/15 pt-2 text-[10px] tracking-[0.12em] text-white/50">
+            <p className="border-t border-white/15 pt-2 text-[11px] tracking-[0.1em] text-white/55">
               {project.plate.note}
             </p>
           </div>
@@ -135,12 +135,12 @@ function Card({
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 p-5">
+      <div className="flex flex-1 flex-col gap-3.5 p-6">
         <div className="flex items-baseline justify-between gap-3">
-          <h3 className="text-lg font-bold tracking-tight">
+          <h3 className="text-xl font-bold tracking-tight">
             {project.name}
           </h3>
-          <div className="flex shrink-0 gap-3 text-[11px] font-semibold uppercase tracking-wider">
+          <div className="flex shrink-0 gap-3 text-xs font-semibold uppercase tracking-wide">
             {project.live && (
               <TrackedLink
                 href={project.live}
@@ -174,10 +174,10 @@ function Card({
           </div>
         </div>
 
-        <p className="font-semibold leading-snug">
+        <p className="text-[17px] font-semibold leading-snug tracking-tight">
           {project.pitch}
         </p>
-        <p className="text-sm leading-relaxed text-dim">{project.detail}</p>
+        <p className="text-[15px] leading-relaxed text-dim">{project.detail}</p>
 
         <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
           {project.tags.map((tag) => (
@@ -192,23 +192,38 @@ function Card({
 export default function Home() {
   return (
     <main className="grain mx-auto w-full max-w-5xl px-5 sm:px-8">
+      <a
+        href="#work"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-5 focus:top-4 focus:z-50 focus:border-2 focus:border-ink focus:bg-paper focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-wider"
+      >
+        Skip to work
+      </a>
       <SakugaFx />
       <InkCursor />
       <ScrollProgress />
       <ToastHost />
 
-      <header className="relative z-[2] flex flex-wrap items-center justify-between gap-4 border-b-2 border-ink py-4">
-        <span className="font-mono text-sm font-bold tracking-tight">
+      <header className="relative z-[2] flex flex-wrap items-center justify-between gap-4 border-b-2 border-ink py-5">
+        <span className="font-mono text-[15px] font-bold tracking-tight">
           Anson Boby
         </span>
         <nav className="flex items-center gap-3 text-[13px] font-medium uppercase tracking-wider text-dim sm:gap-5">
-          <a href="#work" className="hover:text-ink">
+          <a
+            href="#work"
+            className="py-1 underline-offset-4 hover:text-ink hover:underline hover:decoration-accent-text hover:decoration-2"
+          >
             Work
           </a>
-          <a href="#about" className="hover:text-ink">
+          <a
+            href="#about"
+            className="py-1 underline-offset-4 hover:text-ink hover:underline hover:decoration-accent-text hover:decoration-2"
+          >
             About
           </a>
-          <a href="#contact" className="hover:text-ink">
+          <a
+            href="#contact"
+            className="py-1 underline-offset-4 hover:text-ink hover:underline hover:decoration-accent-text hover:decoration-2"
+          >
             Contact
           </a>
           <CommandPalette />
@@ -222,21 +237,21 @@ export default function Home() {
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
         >
-          <div className="speedlines absolute inset-x-[-40vw] top-0 h-full opacity-70" />
+          <div className="speedlines absolute inset-x-[-40vw] top-0 h-full opacity-50" />
         </div>
 
         {/* Manga margin note, hidden on small screens where there is no room. */}
         <span
           aria-hidden
-          className="side-label absolute right-0 top-16 hidden font-mono text-[10px] uppercase tracking-[0.3em] text-dim/60 lg:block"
+          className="side-label absolute right-0 top-16 hidden font-mono text-[11px] uppercase tracking-[0.24em] text-dim/60 lg:block"
         >
           vol. 01 — portfolio
         </span>
 
         <div className="flex flex-col gap-6">
-          <p className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-dim">
+          <p className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-dim">
             <span className="inline-block h-1.5 w-1.5 bg-accent" />
-            B.Tech CSE · CE Kallooppara · Kerala
+            First-year B.Tech CSE · CE Kallooppara · Kerala
           </p>
 
           <h1
@@ -262,53 +277,56 @@ export default function Home() {
             </span>
           </h1>
 
-          <p className="max-w-lg text-base leading-relaxed text-dim sm:text-lg">
-            AI systems, on-device ML, native Linux tooling. Hostile data sources:
-            a dataset with gaps, a device with no internet, a firmware that lies
-            about its own fan speed.
+          <p className="max-w-[34rem] text-[17px] leading-relaxed text-dim sm:text-lg">
+            I build AI systems, on-device ML, and native Linux tooling — usually
+            for inputs that fight back: a dataset with gaps, a device with no
+            internet, firmware that lies about its own fan speed.
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-3 pt-2">
             <a
               href="#work"
-              className="group relative border-2 border-ink bg-ink px-5 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-[4px_5px_0_var(--sk-soft)] transition-transform hover:-translate-y-0.5 hover:shadow-[5px_7px_0_var(--sk-pri)]"
+              className="group relative border-2 border-ink bg-ink px-6 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-[5px_6px_0_var(--sk-soft)] transition-transform hover:-translate-y-0.5 hover:shadow-[7px_9px_0_var(--sk-pri)]"
             >
               See the work
             </a>
-            <CopyEmail email={links.email} />
             <TrackedLink
               href="/anson-boby-resume.pdf"
               target="_blank"
               rel="noreferrer"
               analyticsEvent="resume_downloaded"
               properties={{ placement: "hero" }}
-              className="border-2 border-ink bg-paper px-5 py-3 text-sm font-bold uppercase tracking-wider text-ink shadow-[4px_5px_0_var(--sk-soft)] transition-transform hover:-translate-y-0.5 hover:shadow-[5px_7px_0_var(--sk-pri)]"
+              className="border-2 border-ink bg-transparent px-6 py-3.5 text-sm font-bold uppercase tracking-wider text-ink transition-colors hover:bg-soft/30"
             >
               Résumé
             </TrackedLink>
           </div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-dim">
-            Open to internships and freelance
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs uppercase tracking-[0.14em] text-dim">
+            <span>Open to internships and freelance</span>
+            <span aria-hidden className="text-ink/20">
+              /
+            </span>
+            <CopyEmail email={links.email} quiet />
           </p>
         </div>
 
-        <aside className="flex flex-col gap-4 border-l-2 border-ink/15 pl-5 lg:pl-6">
-          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-dim">
+        <aside className="flex flex-col gap-4 border-l-2 border-ink/15 pl-5 lg:sticky lg:top-8 lg:pl-6">
+          <span className="font-mono text-xs uppercase tracking-[0.14em] text-dim">
             Right now
           </span>
-          <p className="text-[13px] leading-relaxed text-dim">
+          <p className="text-sm leading-relaxed text-dim">
             Shipped a NASA Space Apps entry with a team of six. Studying CSE.
             Coordinating first-years at TinkerHub. Building things and writing
             them down.
           </p>
-          <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1.5 font-mono text-[11px] uppercase tracking-wider text-dim">
+          <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1.5 font-mono text-xs uppercase tracking-wide text-dim">
             {stack.map((s) => (
-              <li key={s} className="border border-ink/15 px-1.5 py-0.5">
+              <li key={s} className="border border-ink/15 px-2 py-1">
                 {s}
               </li>
             ))}
           </ul>
-          <div className="mt-2 flex gap-4 font-mono text-[11px] uppercase tracking-wider">
+          <div className="mt-2 flex gap-4 font-mono text-xs uppercase tracking-wide">
             <TrackedLink
               href={links.github}
               target="_blank"
@@ -354,7 +372,7 @@ export default function Home() {
         ]}
       />
 
-      <section id="work" tabIndex={-1} className="scroll-mt-8 py-14">
+      <section id="work" tabIndex={-1} className="scroll-mt-8 py-16 sm:py-20">
         <SectionHead
           kicker="01 — selected work"
           title="Six things, no filler"
@@ -371,13 +389,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="also" className="scroll-mt-8 border-t-2 border-ink py-14">
+      <section id="also" className="scroll-mt-8 border-t-2 border-ink py-16 sm:py-20">
         <SectionHead kicker="02 — the rest" title="Also built" />
-        <ul className="grid gap-x-10 gap-y-3 sm:grid-cols-2">
+        <ul className="grid gap-x-10 gap-y-4 sm:grid-cols-2">
           {alsoBuilt.map((item) => (
             <li
               key={item.name}
-              className="flex items-baseline gap-2 text-sm leading-relaxed"
+              className="flex items-baseline gap-2 text-[15px] leading-relaxed"
             >
               <TrackedLink
                 href={item.repo}
@@ -399,14 +417,14 @@ export default function Home() {
         </ul>
       </section>
 
-      <section id="about" tabIndex={-1} className="scroll-mt-8 border-t-2 border-ink py-14">
+      <section id="about" tabIndex={-1} className="scroll-mt-8 border-t-2 border-ink py-16 sm:py-20">
         <SectionHead kicker="03 — about" title="Author's note" />
         <p className="mb-10 text-2xl text-ink sm:max-w-[34ch] sm:text-3xl lg:max-w-[46ch] lg:text-4xl lg:leading-[1.14]">
           I&apos;d rather ship the version that shows its 80% than the one that
           claims to be right.
         </p>
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-stretch lg:gap-14">
-          <figure className="flex max-w-[340px] flex-col border-2 border-ink bg-white p-2 shadow-[6px_7px_0_var(--sk-soft)] max-sm:max-w-[300px]">
+          <figure className="flex max-w-[340px] flex-col border-2 border-ink bg-white p-2 shadow-[5px_6px_0_var(--sk-soft)] max-sm:max-w-[300px]">
             <Image
               src="/about-portrait.webp"
               alt="Anson Boby, in flat editorial illustration"
@@ -415,13 +433,13 @@ export default function Home() {
               sizes="340px"
               className="aspect-[4/5] w-full bg-white object-cover object-top"
             />
-            <figcaption className="flex items-center justify-between gap-3 pt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-dim">
+            <figcaption className="flex items-center justify-between gap-3 pt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
               <span>portrait — 2026</span>
               <span>Kerala, 2026</span>
             </figcaption>
           </figure>
           <div className="flex flex-col">
-            <div className="grid max-w-[56ch] gap-5 text-base leading-relaxed text-dim">
+            <div className="grid max-w-[56ch] gap-6 text-[17px] leading-relaxed text-dim">
               <p>
                 I&apos;m Anson, a first-year B.Tech CSE student at CE Kallooppara and
                 first-year coordinator of TinkerHub there. I build for inputs that fight
@@ -433,7 +451,7 @@ export default function Home() {
                 fire-safety cockpit over microgravity combustion data — the dual-model pipeline verified 20 of 25 records, the rest flagged instead of hidden. <strong className="font-semibold">twila</strong> uses a 421M router to decide how hard an 8.8B model reasons: 2k tokens for &quot;what&apos;s 2+2&quot;, 16k for an AIME problem. No GPU, 15 GB of RAM.
               </p>
             </div>
-            <p className="mt-8 flex items-center gap-2 border-t-2 border-ink/15 pt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-dim lg:mt-auto">
+            <p className="mt-8 flex items-center gap-2 border-t-2 border-ink/15 pt-4 font-mono text-xs uppercase tracking-[0.12em] text-dim lg:mt-auto">
               <span aria-hidden className="inline-block h-1.5 w-1.5 shrink-0 bg-accent" />
               First year. 26 public repos. Open to internships.
             </p>
@@ -444,7 +462,7 @@ export default function Home() {
       <section
         id="contact"
         tabIndex={-1}
-        className="scroll-mt-8 border-t-2 border-ink py-14 pb-24"
+        className="scroll-mt-8 border-t-2 border-ink py-16 pb-24 sm:py-20"
       >
         <SectionHead kicker="04 — contact" title="Say something" />
         <div className="grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
@@ -464,7 +482,7 @@ export default function Home() {
           </div>
           <div className="flex flex-col items-start gap-7 lg:pb-1">
             <CopyEmail email={links.email} />
-            <ul className="flex flex-wrap gap-x-7 gap-y-2 text-sm font-semibold uppercase tracking-wider">
+            <ul className="flex flex-wrap gap-x-7 gap-y-2 text-[15px] font-semibold uppercase tracking-wide">
               <li data-fx="none" style={{ transitionDelay: "0ms" }}>
                 <TrackedLink
                   href={links.github}
@@ -536,7 +554,7 @@ export default function Home() {
         </svg>
       </div>
 
-      <footer className="flex flex-wrap items-center justify-between gap-3 py-6 font-mono text-[11px] uppercase tracking-wider text-dim">
+      <footer className="flex flex-wrap items-center justify-between gap-3 py-6 font-mono text-xs uppercase tracking-[0.1em] text-dim">
         <span>Kerala, India · 2026</span>
         <span>Effects by Sakuga VFX</span>
       </footer>

@@ -36,7 +36,7 @@ export default function Marquee({
     >
       <div aria-hidden className="overflow-hidden">
         <div
-          className={`marquee w-max py-2.5 font-mono text-[11px] uppercase tracking-[0.24em] sm:text-xs ${
+          className={`marquee w-max py-3 font-mono text-xs uppercase tracking-[0.18em] ${
             reverse ? "marquee-rev" : ""
           }`}
         >
@@ -52,7 +52,7 @@ export default function Marquee({
         type="button"
         onClick={() => setPaused((value) => !value)}
         aria-pressed={paused}
-        className="absolute right-3 top-1/2 z-10 -translate-y-1/2 border border-ink bg-paper px-2 py-1.5 font-mono text-[10px] uppercase tracking-wider text-ink transition-colors hover:bg-soft/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
+        className="absolute right-3 top-1/2 z-10 -translate-y-1/2 border border-ink bg-paper px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink transition-colors hover:bg-soft/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
       >
         {paused ? "Play motion" : "Pause motion"}
       </button>

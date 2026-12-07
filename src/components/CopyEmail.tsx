@@ -6,7 +6,13 @@ import { copyEmail } from "@/lib/copy-email";
 
 type SakugaButton = HTMLElement & { done: (hold?: number) => void };
 
-export default function CopyEmail({ email }: { email: string }) {
+export default function CopyEmail({
+  email,
+  quiet = false,
+}: {
+  email: string;
+  quiet?: boolean;
+}) {
   const buttonRef = useRef<SakugaButton>(null);
 
   // React's synthetic events are unreliable on custom elements, so wire the
@@ -32,5 +38,13 @@ export default function CopyEmail({ email }: { email: string }) {
     return () => button.removeEventListener("click", copy);
   }, [email]);
 
-  return <sakuga-button ref={buttonRef}>Copy my email</sakuga-button>;
+  return (
+    <sakuga-button
+      ref={buttonRef}
+      variant={quiet ? "secondary" : undefined}
+      className={quiet ? "copy-quiet" : undefined}
+    >
+      Copy my email
+    </sakuga-button>
+  );
 }

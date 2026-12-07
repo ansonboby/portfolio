@@ -10,8 +10,6 @@ if (token && host) {
     // Newer defaults only capture on history change; this is a single-page site.
     capture_pageview: true,
     capture_exceptions: true,
-    // No feature flags on this site.
-    advanced_disable_flags: true,
     session_recording: { maskAllInputs: true },
     debug: process.env.NODE_ENV === "development",
   });
