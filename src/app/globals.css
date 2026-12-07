@@ -91,14 +91,17 @@ button:focus-visible {
 
 /* Halftone dots, drawn once instead of shipped as an image. */
 .halftone {
-  background-image: radial-gradient(var(--sk-soft) 1.5px, transparent 1.6px);
-  background-size: 12px 12px;
+  background-image: radial-gradient(var(--sk-soft) 1.7px, transparent 1.9px);
+  background-size: 9px 9px;
 }
 
 .halftone-corner {
-  background-image: radial-gradient(var(--sk-pri) 1px, transparent 1.25px);
-  background-size: 8px 8px;
-  mask-image: radial-gradient(ellipse at top right, black, transparent 72%);
+  background-image:
+    radial-gradient(var(--sk-pri) 1.7px, transparent 1.9px),
+    radial-gradient(var(--sk-acc) 1.7px, transparent 1.9px);
+  background-size: 10px 10px;
+  background-position: 0 0, 5px 5px;
+  mask-image: radial-gradient(ellipse at top right, black 35%, transparent 78%);
 }
 
 /* Scroll reveal: html.fx-armed is set by an inline script before first paint, so
@@ -116,8 +119,8 @@ html.fx-armed [data-fx].is-in {
 /* Terminal plates for projects with no screenshot. */
 .plate-dark {
   background-color: #141132;
-  background-image: radial-gradient(rgba(184, 179, 255, 0.13) 1px, transparent 1.4px);
-  background-size: 12px 12px;
+  background-image: radial-gradient(rgba(184, 179, 255, 0.2) 1.2px, transparent 1.5px);
+  background-size: 10px 10px;
 }
 
 /* A featured plate is a wide panel, so its type has to scale with the panel,

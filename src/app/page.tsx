@@ -128,18 +128,16 @@ function Card({
             </span>
           </div>
         )}
-        {project.image && (
-          <span
-            aria-hidden
-            className="halftone-corner pointer-events-none absolute right-0 top-0 h-24 w-24 opacity-45"
-          />
-        )}
         {project.video && (
           <ProjectVideo
             src={project.video}
             className="loop-video absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
           />
         )}
+        <span
+          aria-hidden
+          className="halftone-corner pointer-events-none absolute right-0 top-0 h-32 w-32 opacity-70"
+        />
       </div>
 
       <div className="flex flex-1 flex-col gap-3.5 p-5 sm:p-6">
