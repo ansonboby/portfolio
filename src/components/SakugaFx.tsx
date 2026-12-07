@@ -21,7 +21,7 @@ export default function SakugaFx() {
     let io: IntersectionObserver | null = null;
 
     const fire = (el: Element, kind: string) => {
-      if (!api) return;
+      if (!api || window.matchMedia("(pointer: coarse)").matches) return;
       const p = api.at(el);
 
       if (kind === "hero") {

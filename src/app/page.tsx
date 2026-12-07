@@ -135,7 +135,7 @@ function Card({
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-3.5 p-6">
+      <div className="flex flex-1 flex-col gap-3.5 p-5 sm:p-6">
         <div className="flex items-baseline justify-between gap-3">
           <h3 className="text-xl font-bold tracking-tight">
             {project.name}
@@ -152,7 +152,7 @@ function Card({
                   project: project.name,
                   placement: "project_card",
                 }}
-                className="text-ink underline decoration-accent-text decoration-2 underline-offset-4 hover:text-accent-text"
+                className="inline-flex min-h-11 items-center text-ink underline decoration-accent-text decoration-2 underline-offset-4 hover:text-accent-text"
               >
                 Live
               </TrackedLink>
@@ -167,7 +167,7 @@ function Card({
                 project: project.name,
                 placement: "project_card",
               }}
-              className="text-dim underline decoration-1 underline-offset-4 hover:text-ink"
+              className="inline-flex min-h-11 items-center text-dim underline decoration-1 underline-offset-4 hover:text-ink"
             >
               Code
             </TrackedLink>
@@ -210,19 +210,19 @@ export default function Home() {
         <nav className="flex w-full items-center justify-between gap-2 text-[12px] font-medium uppercase tracking-wider text-dim sm:w-auto sm:justify-start sm:gap-5 sm:text-[13px]">
           <a
             href="#work"
-            className="py-1 underline-offset-4 hover:text-ink hover:underline hover:decoration-accent-text hover:decoration-2"
+            className="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline hover:decoration-accent-text hover:decoration-2"
           >
             Work
           </a>
           <a
             href="#about"
-            className="py-1 underline-offset-4 hover:text-ink hover:underline hover:decoration-accent-text hover:decoration-2"
+            className="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline hover:decoration-accent-text hover:decoration-2"
           >
             About
           </a>
           <a
             href="#contact"
-            className="py-1 underline-offset-4 hover:text-ink hover:underline hover:decoration-accent-text hover:decoration-2"
+            className="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline hover:decoration-accent-text hover:decoration-2"
           >
             Contact
           </a>
@@ -490,7 +490,7 @@ export default function Home() {
                   rel="noreferrer"
                   analyticsEvent="outbound_link_followed"
                   properties={{ destination_type: "github", placement: "contact" }}
-                  className="hover:text-accent-text"
+                  className="inline-flex min-h-11 items-center hover:text-accent-text"
                 >
                   GitHub
                 </TrackedLink>
@@ -502,7 +502,7 @@ export default function Home() {
                   rel="noreferrer"
                   analyticsEvent="outbound_link_followed"
                   properties={{ destination_type: "linkedin", placement: "contact" }}
-                  className="hover:text-accent-text"
+                  className="inline-flex min-h-11 items-center hover:text-accent-text"
                 >
                   LinkedIn
                 </TrackedLink>
@@ -514,7 +514,7 @@ export default function Home() {
                   rel="noreferrer"
                   analyticsEvent="outbound_link_followed"
                   properties={{ destination_type: "x", placement: "contact" }}
-                  className="hover:text-accent-text"
+                  className="inline-flex min-h-11 items-center hover:text-accent-text"
                 >
                   X
                 </TrackedLink>
@@ -526,7 +526,7 @@ export default function Home() {
                   rel="noreferrer"
                   analyticsEvent="resume_downloaded"
                   properties={{ placement: "contact" }}
-                  className="hover:text-accent-text"
+                  className="inline-flex min-h-11 items-center hover:text-accent-text"
                 >
                   Résumé
                 </TrackedLink>
