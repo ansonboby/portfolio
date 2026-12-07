@@ -95,6 +95,12 @@ button:focus-visible {
   background-size: 12px 12px;
 }
 
+.halftone-corner {
+  background-image: radial-gradient(var(--sk-pri) 1px, transparent 1.25px);
+  background-size: 8px 8px;
+  mask-image: radial-gradient(ellipse at top right, black, transparent 72%);
+}
+
 /* Scroll reveal: html.fx-armed is set by an inline script before first paint, so
    without JS the page renders in place — nothing displaced, nothing hidden. */
 html.fx-armed [data-fx] {

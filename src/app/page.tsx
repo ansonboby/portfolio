@@ -127,6 +127,12 @@ function Card({
             </span>
           </div>
         )}
+        {project.image && (
+          <span
+            aria-hidden
+            className="halftone-corner pointer-events-none absolute right-0 top-0 h-24 w-24 opacity-45"
+          />
+        )}
         {project.video && (
           <ProjectVideo
             src={project.video}
