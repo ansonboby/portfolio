@@ -2,6 +2,7 @@ import Image from "next/image";
 import CopyEmail from "@/components/CopyEmail";
 import CommandPalette from "@/components/CommandPalette";
 import InkCursor from "@/components/InkCursor";
+import MagneticFx from "@/components/MagneticFx";
 import Marquee from "@/components/Marquee";
 import ProjectVideo from "@/components/ProjectVideo";
 import SakugaFx from "@/components/SakugaFx";
@@ -206,6 +207,7 @@ export default function Home() {
       </a>
       <SakugaFx />
       <InkCursor />
+      <MagneticFx />
       <ScrollProgress />
       <ToastHost />
 
@@ -292,12 +294,14 @@ export default function Home() {
           <div className="flex flex-wrap items-center gap-3 pt-2 [&>a]:min-h-12 [&>a]:px-4 sm:[&>a]:px-6">
             <a
               href="#work"
+              data-magnetic
               className="group relative border-2 border-ink bg-ink px-6 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-[5px_6px_0_var(--sk-soft)] transition-transform hover:-translate-y-0.5 hover:shadow-[7px_9px_0_var(--sk-pri)]"
             >
               See the work
             </a>
             <TrackedLink
               href="/anson-boby-resume.pdf"
+              data-magnetic
               target="_blank"
               rel="noreferrer"
               analyticsEvent="resume_downloaded"
